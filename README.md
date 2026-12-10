@@ -1,0 +1,77 @@
+<div align="center">
+  <h1>BH-LOCRENASCI-Builder</h1>
+  <p>通用离线构建器底座（独立总仓），用于承载多个崩坏3离线版本子仓库的构建主包。</p>
+
+  <p>
+    <img src="https://img.shields.io/badge/platform-Windows%20x64-007ec6" alt="Platform">
+    <img src="https://img.shields.io/badge/runtime-Python-3776ab" alt="Runtime">
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/v/release/ClearwSea/BH-LOCRENASCI-Builder" alt="Latest Release"></a>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/downloads/ClearwSea/BH-LOCRENASCI-Builder/total" alt="Total Downloads"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/ClearwSea/BH-LOCRENASCI-Builder" alt="License"></a>
+  </p>
+
+  <p>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases">🧱 下载通用底座</a> ·
+    <a href="#设计原则">🧭 设计原则</a> ·
+    <a href="#目录结构">📂 目录结构</a> ·
+    <a href="#开源范围与第三方工具说明">⚖️ 第三方工具与许可</a> ·
+    <a href="docs/main-package-contract.md">📖 主包接入契约</a>
+  </p>
+
+  <table>
+    <tr>
+      <th colspan="4" align="center">BH-TIMEMACHINE</th>
+    </tr>
+    <tr>
+      <td colspan="4" align="center">
+        <b>通用打包器</b>：<a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder"><b>BH-LOCRENASCI-Builder</b></a>
+      </td>
+    </tr>
+    <tr>
+      <th align="center">2016</th>
+      <th align="center">2017</th>
+      <th align="center">2018</th>
+      <th align="center">2019</th>
+    </tr>
+    <tr>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2016-LOCRENASCI">BH2016-LOCRENASCI</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI">BH2017-LOCRENASCI</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI">BH2018-LOCRENASCI</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI">BH2019-LOCRENASCI</a></td>
+    </tr>
+  </table>
+</div>
+
+---
+
+## 设计原则
+
+- **一次下载底座，多版本共用**：总仓提供 `构建器.exe`、`builder_host.py`、离线工具链（Python / JDK / Android SDK / Gradle / Chaquopy / FFmpeg / vgmstream / Zig）及 `user-data/` 管理。
+- **多版本主包切换**：新增 `BH-LOCRENASCI-main` 主包格式，支持在同一底座目录导入并切换不同版本子仓库的构建主包，并保留一键「恢复上一版」。
+
+## 目录结构
+
+- `src/builder_host.py`：主包校验、导入、多版本切换、回退与启动入口。
+- `src/DesktopLauncher.cs`：Windows `构建器.exe` 轻量启动器源码。
+- `src/distribution.py`：基础包（Base ZIP）与各版本主包（Main ZIP）分发打包工具。
+- `docs/main-package-contract.md`：子仓库构建主包接入契约。
+- `tests/test_builder_host.py`：底座兼容与安全性单测（含 2017 V0.3.2 实包回归测试）。
+
+## 开源范围与第三方工具说明
+
+- **本仓库开源范围（MIT 许可证）**：本 Git 仓库仅包含项目自有的底座宿主、启动器、分发打包脚本与文档，版权归属见 [LICENSE](LICENSE)。本仓库**不包含**任何第三方预编译工具二进制、游戏客户端或游戏素材。
+- **离线底座包中的第三方工具**：GitHub Releases 发布的 Windows 通用底座压缩包（BH-LOCRENASCI-Builder-Base-Windows-x64.zip）附带以下独立第三方工具链。各组件均保留原始版权并依各自上游许可证分发，**不适用本仓库 MIT 许可证**；底座包内已完整随附 LICENSES/、THIRD-PARTY.md、THIRD-PARTY-INVENTORY.json、SOURCE-ARCHIVES.json 及 	hird-party-sources/ 对应源码归档：
+
+| 第三方组件 | 许可与随附说明 |
+| --- | --- |
+| CPython 3.13.15 / 3.11 | PSF 及内含组件许可（见底座内 LICENSES/CPython-*） |
+| Temurin OpenJDK 17.0.20.1+1 | GPL-2.0 with Classpath Exception（随附 JDK 源码与构建脚本） |
+| Gradle 8.9 及缓存 Java 构件 | Apache-2.0 / MIT / BSD / EPL / CDDL 等（源码 JAR 位于 	hird-party-sources/maven） |
+| Android API 35 与 Build Tools 34/35 | AOSP 及 Android SDK 条款，不含 Google Play 服务或专有附加组件；API 35 存根源码随附 |
+| Chaquopy 17.2.0 及 Android Python 运行库 | MIT / PSF / BSD / LLVM；libgfortran 为 GPL-3.0 with GCC Runtime Exception（对应源码随附） |
+| Zig 0.15.2 | MIT（含 LLVM / libc 等上游许可文件） |
+| FFmpeg 9.0.2 | LGPL-2.1-or-later（未启用 GPL / nonfree，随附官方源码归档） |
+| vgmstream 7c520e8f | ISC 主体，依赖含 LGPL / BSD 类许可（随附对应源码与依赖源码） |
+| UnityPy 1.25.4 及桌面 Python 依赖 | 保留各自上游许可；UnityPy 补丁见底座内 patches/，不含 FMOD 运行库 |
+
+更多许可边界与免责说明见 [NOTICE.md](NOTICE.md)。
