@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/assets/logo.png" alt="BH-LOCRENASCI-Builder Logo" width="164"><br>
   <h1>BH-LOCRENASCI-Builder</h1>
   <p>通用离线构建器底座（独立总仓），用于承载多个崩坏3离线版本子仓库的构建主包。</p>
 

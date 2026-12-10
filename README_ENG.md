@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/assets/logo.png" alt="BH-LOCRENASCI-Builder Logo" width="164"><br>
   <h1>BH-LOCRENASCI-Builder</h1>
   <p>Universal Windows x64 offline builder base for BH-TIMEMACHINE Honkai Impact 3rd offline edition sub-repositories.</p>
 
