@@ -2,6 +2,8 @@
   <h1>BH-LOCRENASCI-Builder</h1>
   <p>通用离线构建器底座（独立总仓），用于承载多个崩坏3离线版本子仓库的构建主包。</p>
 
+简体中文 | [English](README_ENG.md)
+
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64-007ec6" alt="Platform">
     <img src="https://img.shields.io/badge/runtime-Python-3776ab" alt="Runtime">
@@ -15,7 +17,8 @@
     <a href="#设计原则">🧭 设计原则</a> ·
     <a href="#目录结构">📂 目录结构</a> ·
     <a href="#开源范围与第三方工具说明">⚖️ 第三方工具与许可</a> ·
-    <a href="docs/main-package-contract.md">📖 主包接入契约</a>
+    <a href="docs/main-package-contract.md">📖 主包接入契约</a> ·
+    <a href="docs/agent-guide.md">🤖 Agent 协作指南</a>
   </p>
 
   <table>
@@ -43,6 +46,9 @@
 </div>
 
 ---
+
+> [!NOTE]
+> **AI / LLM / Agent 入口**：如果你是 AI/LLM/Agent，请先阅读 [Agent 使用说明：构建与游玩（通用版）](docs/agent-guide.md)（[English](docs/agent-guide.en.md)），**先与用户确认目标版本（2017 / 2018）与已有材料**，再按通用底座 + 版本主包流程协助构建与安装。
 
 ## 设计原则
 
