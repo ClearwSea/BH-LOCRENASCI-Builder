@@ -26,10 +26,10 @@
     <tr><td colspan="4" align="center"><b>Universal Builder</b>: <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder"><b>BH-LOCRENASCI-Builder</b></a></td></tr>
     <tr><th align="center">2016</th><th align="center">2017</th><th align="center">2018</th><th align="center">2019</th></tr>
     <tr>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2016-LOCRENASCI">BH2016-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI">BH2017-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI">BH2018-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI">BH2019-LOCRENASCI</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2016-LOCRENASCI-B10">BH2016-V10</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI-B16">BH2017-V16</a><br><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI">BH2017-V19</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI-B24">BH2018-V24</a><br><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI-B25">BH2018-V25</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI-B29">BH2019-V29</a><br><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI-B33">BH2019-V33</a></td>
     </tr>
   </table>
 </div>
@@ -37,7 +37,7 @@
 ---
 
 > [!NOTE]
-> **AI / LLM / Agent Entry**: Read the [Universal Agent Guide (English)](docs/agent-guide.en.md) ([简体中文](docs/agent-guide.md)) first. Always confirm with the user which version (2017 / 2018) they want to play and which files they already have before starting.
+> **AI / LLM / Agent Entry**: Read the [Universal Agent Guide (English)](docs/agent-guide.en.md) ([简体中文](docs/agent-guide.md)) first. Always confirm with the user which version (e.g., 2017-V1.9 / 2018-V2.4) they want to play and which files they already have before starting.
 
 ## Design Principles
 

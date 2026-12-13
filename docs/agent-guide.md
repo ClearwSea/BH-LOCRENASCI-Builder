@@ -8,7 +8,7 @@
 
 1. **要玩哪个版本？**（列明当前已公开版本，让用户明确选一个）：
    - **2017 版（V1.9 国服）**：[BH2017-LOCRENASCI](https://github.com/ClearwSea/BH2017-LOCRENASCI)（主包 BH2017-LOCRENASCI-Builder-Main-v*.zip）
-   - **2018 版（V2.4 东南亚服 + 国服体验版补全）**：[BH2018-LOCRENASCI](https://github.com/ClearwSea/BH2018-LOCRENASCI)（主包 BH2018-LOCRENASCI-Builder-Main-v*.zip）
+   - **2018 版（V2.4 东南亚服 + 国服体验版补全）**：[BH2018-LOCRENASCI-B24](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24)（主包 BH2018-LOCRENASCI-B24-Builder-Main-v*.zip）
    - **通用离线构建器底座**：[BH-LOCRENASCI-Builder](https://github.com/ClearwSea/BH-LOCRENASCI-Builder)（Windows x64 工具链底座，所有版本共用，**本身不是游戏 APK**）
 2. **想做什么？** 是「构建并安装到手机游玩」，还是「阅读/修改源码开发」？（用户只想玩时，直接走构建与游玩流程，不要让其先看代码结构。）
 3. **目前手里已有哪些文件？** 仓库源码、Windows 底座 ZIP、主包 ZIP、补充资源 ZIP **都不能直接当游戏 APK 安装**，原始客户端和 7.x 资源也不在仓库内。先核对用户已有文件，再逐项补齐缺口。
@@ -35,7 +35,7 @@
 | 目标版本 | 构建主包与补充包（从对应子仓 Releases 获取） | 用户自备原始输入 | 最终构建产物 |
 | --- | --- | --- | --- |
 | **2017（V1.9）** | BH2017-LOCRENASCI-Builder-Main-v*.zip + BH2017-LOCRENASCI-Supplements-v*.zip | 1.9 国服 APK、2.4 参考客户端 APK（体验版）、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2017 独立版.apk + client-videos.zip |
-| **2018（V2.4）** | BH2018-LOCRENASCI-Builder-Main-v*.zip + BH2018-LOCRENASCI-Supplements-v*.zip | SEA 2.4 客户端 XAPK、国服体验版 2.4 APK、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2018 独立版.apk + client-videos-24.zip |
+| **2018（V2.4）** | BH2018-LOCRENASCI-B24-Builder-Main-v*.zip + BH2018-LOCRENASCI-B24-Supplements-v*.zip | SEA 2.4 客户端 XAPK、国服体验版 2.4 APK、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2018 独立版.apk + client-videos-24.zip |
 
 若用户不知道原始客户端或 7.x 资源去哪里找，主动对照对应子仓 README 中的第三方参考视频提供线索（如 1.9 APK：BV1UU4u6yE8R；2.4 客户端参考：BV1zJ411N7Qz；7.x PC 资源参考：BV1xCpPezEeM），并明确提醒：**这些是第三方参考视频，需按视频说明获取对应客户端/资源，不是下载视频本身**；不得编造下载地址，也不得用其他版本或成品 APK 冒充。
 

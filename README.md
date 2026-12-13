@@ -38,10 +38,10 @@
       <th align="center">2019</th>
     </tr>
     <tr>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2016-LOCRENASCI">BH2016-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI">BH2017-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI">BH2018-LOCRENASCI</a></td>
-      <td align="center"><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI">BH2019-LOCRENASCI</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2016-LOCRENASCI-B10">BH2016-V10</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI-B16">BH2017-V16</a><br><a href="https://github.com/ClearwSea/BH2017-LOCRENASCI">BH2017-V19</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI-B24">BH2018-V24</a><br><a href="https://github.com/ClearwSea/BH2018-LOCRENASCI-B25">BH2018-V25</a></td>
+      <td align="center"><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI-B29">BH2019-V29</a><br><a href="https://github.com/ClearwSea/BH2019-LOCRENASCI-B33">BH2019-V33</a></td>
     </tr>
   </table>
 </div>
@@ -49,7 +49,7 @@
 ---
 
 > [!NOTE]
-> **AI / LLM / Agent 入口**：如果你是 AI/LLM/Agent，请先阅读 [Agent 使用说明：构建与游玩（通用版）](docs/agent-guide.md)（[English](docs/agent-guide.en.md)），**先与用户确认目标版本（2017 / 2018）与已有材料**，再按通用底座 + 版本主包流程协助构建与安装。
+> **AI / LLM / Agent 入口**：如果你是 AI/LLM/Agent，请先阅读 [Agent 使用说明：构建与游玩（通用版）](docs/agent-guide.md)（[English](docs/agent-guide.en.md)），**先与用户确认目标版本（如 2017-V1.9 / 2018-V2.4）与已有材料**，再按通用底座 + 版本主包流程协助构建与安装。
 
 ## 设计原则
 

@@ -8,7 +8,7 @@ Never assume the user already knows which repositories or versions exist in this
 
 1. **Which version do they want to play?**
    - **2017 Edition (CN V1.9)**: [BH2017-LOCRENASCI](https://github.com/ClearwSea/BH2017-LOCRENASCI) (`BH2017-LOCRENASCI-Builder-Main-v*.zip`)
-   - **2018 Edition (SEA V2.4 + CN Trial 2.4)**: [BH2018-LOCRENASCI](https://github.com/ClearwSea/BH2018-LOCRENASCI) (`BH2018-LOCRENASCI-Builder-Main-v*.zip`)
+   - **2018 Edition (SEA V2.4 + CN Trial 2.4)**: [BH2018-LOCRENASCI-B24](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24) (`BH2018-LOCRENASCI-B24-Builder-Main-v*.zip`)
    - **Universal Offline Builder Base**: [BH-LOCRENASCI-Builder](https://github.com/ClearwSea/BH-LOCRENASCI-Builder) (shared Windows x64 toolchain base; **not a playable Android APK**)
 2. **What is their goal?** Building & playing on Android, or reading/modifying source code? (If they just want to play, go straight to building.)
 3. **Which files do they already have?** Source repos, the Windows builder base ZIP, main package ZIPs, and supplemental ZIPs **cannot** be installed directly as Android APKs, and original game clients / 7.x resources are not hosted here.
@@ -30,7 +30,7 @@ Download `BH-LOCRENASCI-Builder-Base-Windows-x64.zip` from [BH-LOCRENASCI-Builde
 | Version | Main & Supplemental Packages (Version Releases) | User-Provided Original Inputs | Build Outputs |
 | --- | --- | --- | --- |
 | **2017 (V1.9)** | `BH2017-LOCRENASCI-Builder-Main-v*.zip` + `BH2017-LOCRENASCI-Supplements-v*.zip` | CN 1.9 APK, CN 2.4 reference APK, 7.x PC Windows `StreamingAssets` (containing `Audio/` & `Video/`) | `崩坏3·2017 独立版.apk` + `client-videos.zip` |
-| **2018 (V2.4)** | `BH2018-LOCRENASCI-Builder-Main-v*.zip` + `BH2018-LOCRENASCI-Supplements-v*.zip` | SEA 2.4 XAPK, CN Trial 2.4 APK, 7.x PC Windows `StreamingAssets` (containing `Audio/` & `Video/`) | `崩坏3·2018 独立版.apk` + `client-videos-24.zip` |
+| **2018 (V2.4)** | `BH2018-LOCRENASCI-B24-Builder-Main-v*.zip` + `BH2018-LOCRENASCI-B24-Supplements-v*.zip` | SEA 2.4 XAPK, CN Trial 2.4 APK, 7.x PC Windows `StreamingAssets` (containing `Audio/` & `Video/`) | `崩坏3·2018 独立版.apk` + `client-videos-24.zip` |
 
 If the user does not know where to find clients or 7.x resources, share the third-party reference video IDs from the target repo README (1.9 APK: `BV1UU4u6yE8R`; 2.4 reference: `BV1zJ411N7Qz`; 7.x PC assets: `BV1xCpPezEeM`), explicitly noting these are **reference videos—not files to download directly**. Never fabricate download links.
 
