@@ -1,5 +1,7 @@
 # Agent 使用说明：构建与游玩（BH-TIMEMACHINE 通用版）
 
+**新用户和协助游玩的 Agent 从这里开始。** 本页说明版本选择、下载测速、安装与游玩。开发或修改代码请转到对应子仓的开发约定。[B19 专属速查](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.md) · [B19 开发约定](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/AGENTS.md)
+
 本指南面向协助用户下载、构建、安装和游玩 **BH-TIMEMACHINE** 系列离线版本的 AI / LLM / Agent。所有年份子仓共用同一个通用离线构建器底座（BH-LOCRENASCI-Builder），再按目标版本导入对应子仓的构建主包。
 
 ## 0. 第一步：先与用户确认版本与目标（必做）
@@ -7,7 +9,7 @@
 不要默认用户已经搞清系列下有哪些仓库和版本。在动手下载或指导操作前，**必须先向用户说明当前可用版本并确认以下三件事**：
 
 1. **要玩哪个版本？**（列明当前已公开版本，让用户明确选一个）：
-   - **2017 版（V1.9 国服）**：[BH2017-LOCRENASCI](https://github.com/ClearwSea/BH2017-LOCRENASCI)（主包 BH2017-LOCRENASCI-Builder-Main-v*.zip）
+   - **2017 版（V1.9 国服）**：[BH2017-LOCRENASCI-B19](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19)（主包 BH2017-LOCRENASCI-B19-Builder-Main-v*.zip）
    - **2018 版（V2.4 东南亚服 + 国服体验版补全）**：[BH2018-LOCRENASCI-B24](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24)（主包 BH2018-LOCRENASCI-B24-Builder-Main-v*.zip）
    - **通用离线构建器底座**：[BH-LOCRENASCI-Builder](https://github.com/ClearwSea/BH-LOCRENASCI-Builder)（Windows x64 工具链底座，所有版本共用，**本身不是游戏 APK**）
 2. **想做什么？** 是「构建并安装到手机游玩」，还是「阅读/修改源码开发」？（用户只想玩时，直接走构建与游玩流程，不要让其先看代码结构。）
@@ -34,7 +36,7 @@
 
 | 目标版本 | 构建主包与补充包（从对应子仓 Releases 获取） | 用户自备原始输入 | 最终构建产物 |
 | --- | --- | --- | --- |
-| **2017（V1.9）** | BH2017-LOCRENASCI-Builder-Main-v*.zip + BH2017-LOCRENASCI-Supplements-v*.zip | 1.9 国服 APK、2.4 参考客户端 APK（体验版）、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2017 独立版.apk + client-videos.zip |
+| **2017（V1.9）** | BH2017-LOCRENASCI-B19-Builder-Main-v*.zip + BH2017-LOCRENASCI-B19-Supplements-v*.zip | 1.9 国服 APK、2.4 参考客户端 APK（体验版）、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2017 独立版.apk + client-videos.zip |
 | **2018（V2.4）** | BH2018-LOCRENASCI-B24-Builder-Main-v*.zip + BH2018-LOCRENASCI-B24-Supplements-v*.zip | SEA 2.4 客户端 XAPK、国服体验版 2.4 APK、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2018 独立版.apk + client-videos-24.zip |
 
 若用户不知道原始客户端或 7.x 资源去哪里找，主动对照对应子仓 README 中的第三方参考视频提供线索（如 1.9 APK：BV1UU4u6yE8R；2.4 客户端参考：BV1zJ411N7Qz；7.x PC 资源参考：BV1xCpPezEeM），并明确提醒：**这些是第三方参考视频，需按视频说明获取对应客户端/资源，不是下载视频本身**；不得编造下载地址，也不得用其他版本或成品 APK 冒充。
