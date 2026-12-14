@@ -9,10 +9,10 @@
 不要默认用户已经搞清系列下有哪些仓库和版本。在动手下载或指导操作前，**必须先向用户说明当前可用版本并确认以下三件事**：
 
 1. **要玩哪个版本？**（列明当前已公开版本，让用户明确选一个）：
-   - **2017 版（V1.9 国服）**：[BH2017-LOCRENASCI-B19](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19)（主包 BH2017-LOCRENASCI-B19-Builder-Main-v*.zip）
-   - **2018 版（V2.4 东南亚服 + 国服体验版补全）**：[BH2018-LOCRENASCI-B24](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24)（主包 BH2018-LOCRENASCI-B24-Builder-Main-v*.zip）
-   - **通用离线构建器底座**：[BH-LOCRENASCI-Builder](https://github.com/ClearwSea/BH-LOCRENASCI-Builder)（Windows x64 工具链底座，所有版本共用，**本身不是游戏 APK**）
-2. **想做什么？** 是「构建并安装到手机游玩」，还是「阅读/修改源码开发」？（用户只想玩时，直接走构建与游玩流程，不要让其先看代码结构。）
+   - **B19（1.9 国服）**：[最新发布与附件](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest)
+   - **B24（2.4 东南亚服 + 国服体验版）**：[最新发布与附件](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest)
+   - **通用 Windows x64 构建器**：[最新底座](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest)，供两个项目共用。
+2. **目标设备和用途是什么？** 先区分手机与模拟器，确认设备能运行的 32 位架构。只想游玩的用户可直接按下文构建和安装。
 3. **目前手里已有哪些文件？** 仓库源码、Windows 底座 ZIP、主包 ZIP、补充资源 ZIP **都不能直接当游戏 APK 安装**，原始客户端和 7.x 资源也不在仓库内。先核对用户已有文件，再逐项补齐缺口。
 
 ## 1. 检查 GitHub 网络与下载条件
@@ -27,17 +27,17 @@
 按当前步骤分批询问，不要一次性丢给新手一大张表单：
 
 - **电脑环境**：优先使用 Windows x64 通用底座；其他系统无同等已验证流程，不可将 Windows 工具路径直接改写后声称可用。单轮完整构建在输入与工具体积之外需额外预留 **20 GiB**（多轮建议 **30 GiB 以上**）。
-- **手机环境**：公开构建的游戏与内置 Python 运行时为 **ARM32**，不能仅凭「骁龙」「64 位」或 Android 版本判断可用性；设备需原生支持 ARM32 或具备有效系统转译层。项目不提供 TANGO，未实测设备/模拟器不承诺可玩。
-- **安装类型**：首次安装还是覆盖更新？覆盖更新必须先在手机启动页导出存档，并保留原签名密钥。
+- **运行环境**：手机选 A32，需支持 32 位 ARM 应用或具备可用的系统转译层。模拟器选 X86，需支持 32 位 x86 应用。B24 的 X86 支持为实验性，推荐雷电模拟器 9（Android 9）。不能只凭处理器品牌、64 位标识或 Android 版本判断兼容性。项目不提供 TANGO。
+- **安装类型**：首次安装还是覆盖更新？覆盖更新必须先在应用启动页导出存档，并保留原签名密钥。
 
 ## 3. 各版本所需材料对照
 
-先从 [BH-LOCRENASCI-Builder Releases](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases) 获取通用底座 BH-LOCRENASCI-Builder-Base-Windows-x64.zip（已有兼容底座直接复用），再按所选版本准备材料：
+先查看所选游戏的最新发布说明，确认底座要求。已有兼容底座可复用，也可从[最新底座发布页](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest)下载 `BH-LOCRENASCI-Builder-Base-Windows-x64.zip`。主包和补充包取自同一游戏发布页，版本号可以不同。用各自发布页的 `SHA256SUMS.txt` 校验文件，哈希相同的补充包可以复用。
 
 | 目标版本 | 构建主包与补充包（从对应子仓 Releases 获取） | 用户自备原始输入 | 最终构建产物 |
 | --- | --- | --- | --- |
-| **2017（V1.9）** | BH2017-LOCRENASCI-B19-Builder-Main-v*.zip + BH2017-LOCRENASCI-B19-Supplements-v*.zip | 1.9 国服 APK、2.4 参考客户端 APK（体验版）、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2017 独立版.apk + client-videos.zip |
-| **2018（V2.4）** | BH2018-LOCRENASCI-B24-Builder-Main-v*.zip + BH2018-LOCRENASCI-B24-Supplements-v*.zip | SEA 2.4 客户端 XAPK、国服体验版 2.4 APK、7.x PC Windows StreamingAssets（直接含 Audio/ 与 Video/） | 崩坏3·2018 独立版.apk + client-videos-24.zip |
+| [B19 国服 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) | `B19-Builder-Main-*.zip` 和该页的 `Supplements` 包 | 国服 1.9 APK、国服体验版 2.4 APK、7.x PC 的 `StreamingAssets`（直接含 `Audio/` 和 `Video/`） | 目标 APK 与 `client-videos.zip` |
+| [B24 东南亚服 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest) | `B24-Builder-Main-*.zip` 和该页的 `Supplements` 包 | SEA 2.4 XAPK、国服体验版 2.4 APK、7.x PC 的 `StreamingAssets`（直接含 `Video/`） | 目标 APK 与 `client-videos-24.zip` |
 
 若用户不知道原始客户端或 7.x 资源去哪里找，主动对照对应子仓 README 中的第三方参考视频提供线索（如 1.9 APK：BV1UU4u6yE8R；2.4 客户端参考：BV1zJ411N7Qz；7.x PC 资源参考：BV1xCpPezEeM），并明确提醒：**这些是第三方参考视频，需按视频说明获取对应客户端/资源，不是下载视频本身**；不得编造下载地址，也不得用其他版本或成品 APK 冒充。
 
@@ -46,34 +46,37 @@
 1. 将 `BH-LOCRENASCI-Builder-Base-Windows-x64.zip` 解压到较短目录（如 `C:\BH3Builder`，避免路径过深导致 Android 工具链失败），解压根目录为 `BH-LOCRENASCI-Builder/`。
 2. 运行 `构建器.exe` → 点击「导入构建主包」→ 选择目标子仓的完整主包 ZIP（无需手动覆盖目录）。
 3. 底座支持在同一目录内导入多个年份/版本主包并自由切换，也支持点击「恢复上一版」回退。主包校验失败或工具链不匹配时，保留当前可用版本并核对哈希或更新底座，**禁止手工修改清单绕过校验**。
-4. **从旧 V0.1.7 底座迁移**：先解压新通用底座，将旧底座根目录下的 `user-data/`（尤其是 `user-data/keys` 中的原签名密钥）完整复制到新底座根目录，再导入新版主包。
+4. **更换底座**：先备份旧底座的 `user-data/`（尤其是 `user-data/keys/`），迁移到新解压的底座根目录后再导入主包。
 
 ## 5. 构建与签名注意事项
 
+- 选择「打开构建界面」，按设备选择 A32 或 X86。「全部构建」会生成两个 APK，共用同次生成的一份资源 ZIP。核对构建回执，分别确认两个目标是否成功。
 - 在构建界面中依次选择对应版本的原始客户端、7.x `StreamingAssets` 目录、补充资源包与输出目录。
 - 密钥路径留空时构建器会自动生成并复用 `user-data/keys` 中的本机签名密钥；覆盖更新必须沿用原签名密钥。
 - 失败时优先查看输出目录内的构建回执与日志（不要盲目删除历史证据或强行覆盖已存在的非空工作目录）。
 
-## 6. 手机安装、存档与首次游玩
+## 6. 手机与模拟器安装、存档与首次游玩
 
-1. 将生成的 APK 与**同次构建生成的视频包**（2017 为 `client-videos.zip`，2018 为 `client-videos-24.zip`）传到手机；如需导入已有存档则一并传入 `account.json`。
+1. 将生成的 APK 与**同次构建生成的视频包**（2017 为 `client-videos.zip`，2018 为 `client-videos-24.zip`）传到手机或模拟器；如需导入已有存档则一并传入 `account.json`。
 2. 首次直接安装 APK；覆盖安装前务必先在原应用启动页点击「导出当前存档」备份到应用目录外，并确认使用同一签名密钥。
 3. 打开应用启动页 → 选择资源包（选同次生成的视频包，**不要选 Windows 底座 ZIP、主包 ZIP 或补充资源 ZIP**，也不要手动解压）。
 4. 在启动页选择已有 `account.json`，或直接打开内置「存档编辑」使用新号/满级模板新建存档。更换存档后点击开始游戏会直接导入且不自动备份旧档，保留进度须先导出。
 5. 进入登录页后任意输入账号密码（或选游客入口）即可本地离线登录，无需官方账号。
+
+核对启动页的 `[A32]` 或 `[X86]`。架构不匹配时先导出存档，再换对应的 APK。B24 在雷电模拟器上如遇「手机验证」，点击「确定」，拒绝系统电话权限，再确认游戏提示。
 
 ## 7. 常见问题：从证据定位
 
 | 现象 | 优先检查 |
 | --- | --- |
 | 找不到原始客户端或 7.x 资源 | 仓库与底座均不含游戏文件；向用户明确缺哪一项并提供对应子仓 README 的第三方参考线索 |
-| 「7.x 目录缺少 Audio/Video」 | 确认选中的是直接包含 `Audio/` 和 `Video/` 的 `StreamingAssets` 目录，而非上一级游戏目录 |
+| 7.x 目录缺少资源 | 选择直接包含 `Video/` 的 `StreamingAssets` 目录。B19 还需 `Audio/`，B24 无此要求。 |
 | 主包校验失败 / 工具链不匹配 | 确认选的是主包 ZIP（而非底座、补充包或手机视频包）；核对 `SHA256SUMS.txt` 与底座版本 |
-| APK 安装失败 / 签名冲突 | 检查手机是否支持 ARM32、剩余空间与签名是否一致；**先保护外部存档备份，不要直接卸载** |
-| 启动页卡住或服务端报错 | 收集启动页原始错误、本地服务日志与手机型号；区分资源包选错、空间不足与设备不兼容 |
+| APK 安装失败或签名冲突 | 核对目标架构、设备的 32 位应用支持、剩余空间和签名。先备份存档，勿直接卸载或清除数据。 |
+| 启动页卡住或服务端报错 | 收集启动页原始错误、本地服务日志与设备或模拟器型号；区分资源包选错、空间不足与设备不兼容 |
 
 ## 8. 最终交付核对
 
-向用户交付时，写明：**所选版本与主包版本、APK 与视频包路径及 SHA-256、签名密钥备份位置、已通过与待实机验证项**，并给出一小段直接可照做的手机安装启动步骤。不得把「克隆了仓库」或「脚本退出」当作可玩交付；未做真机测试时明确标明「构建成功，实机待验证」。
+向用户交付时，写明：**所选版本与主包版本、APK 与视频包路径及 SHA-256、签名密钥备份位置、已通过与待实机验证项**，并给出一小段直接可照做的设备安装启动步骤。不得把「克隆了仓库」或「脚本退出」当作可玩交付；未做真机测试时明确标明「构建成功，实机待验证」。
 
 各子仓源码开发规范见对应子仓的 `AGENTS.md`（如有），底座主包接入契约见 [main-package-contract.md](main-package-contract.md)。

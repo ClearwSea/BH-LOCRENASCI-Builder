@@ -8,13 +8,14 @@
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64-007ec6" alt="Platform">
     <img src="https://img.shields.io/badge/runtime-Python-3776ab" alt="Runtime">
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/v/release/ClearwSea/BH-LOCRENASCI-Builder" alt="Latest Release"></a>
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/downloads/ClearwSea/BH-LOCRENASCI-Builder/total" alt="Total Downloads"></a>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest"><img src="https://img.shields.io/github/v/release/ClearwSea/BH-LOCRENASCI-Builder" alt="Latest Release"></a>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest"><img src="https://img.shields.io/github/downloads/ClearwSea/BH-LOCRENASCI-Builder/total" alt="Total Downloads"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/ClearwSea/BH-LOCRENASCI-Builder" alt="License"></a>
   </p>
 
   <p>
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases">🧱 下载通用底座</a> ·
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest">🧱 下载通用底座</a> ·
+    <a href="#下载与构建">🚀 下载与构建</a> ·
     <a href="#设计原则">🧭 设计原则</a> ·
     <a href="#目录结构">📂 目录结构</a> ·
     <a href="#开源范围与第三方工具说明">⚖️ 第三方工具与许可</a> ·
@@ -51,6 +52,12 @@
 > [!NOTE]
 > **AI / LLM / Agent 入口**：如果你是 AI/LLM/Agent，请先阅读 [Agent 使用说明：构建与游玩（通用版）](docs/agent-guide.md)（[English](docs/agent-guide.en.md)），**先与用户确认目标版本（如 2017-V1.9 / 2018-V2.4）与已有材料**，再按通用底座 + 版本主包流程协助构建与安装。
 
+## 下载与构建
+
+1. 选择目标游戏的最新发布页：[B19 国服 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) 或 [B24 东南亚服 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest)。下载该页的构建主包和补充包，核对底座要求及 `SHA256SUMS.txt`。两种包的版本号可以不同。
+2. 解压[最新 Windows x64 底座](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest)，运行 `构建器.exe`，点击「导入构建主包」并打开构建界面。补充包在构建界面选择。已有兼容底座可复用。
+3. 手机选 A32，支持 32 位 x86 的模拟器选 X86。选择「全部构建」可生成两个 APK 和一份共用资源包。安装步骤见[构建与游玩指南](docs/agent-guide.md)。
+
 ## 设计原则
 
 - **一次下载底座，多版本共用**：总仓提供 `构建器.exe`、`builder_host.py`、离线工具链（Python / JDK / Android SDK / Gradle / Chaquopy / FFmpeg / vgmstream / Zig）及 `user-data/` 管理。
@@ -62,18 +69,18 @@
 - `src/DesktopLauncher.cs`：Windows `构建器.exe` 轻量启动器源码。
 - `src/distribution.py`：基础包（Base ZIP）与各版本主包（Main ZIP）分发打包工具。
 - `docs/main-package-contract.md`：子仓库构建主包接入契约。
-- `tests/test_builder_host.py`：底座兼容与安全性单测（含 2017 V0.3.2 实包回归测试）。
+- `tests/test_builder_host.py`：底座兼容性、主包导入和回退测试。
 
 ## 开源范围与第三方工具说明
 
 - **本仓库开源范围（MIT 许可证）**：本 Git 仓库仅包含项目自有的底座宿主、启动器、分发打包脚本与文档，版权归属见 [LICENSE](LICENSE)。本仓库**不包含**任何第三方预编译工具二进制、游戏客户端或游戏素材。
-- **离线底座包中的第三方工具**：GitHub Releases 发布的 Windows 通用底座压缩包（BH-LOCRENASCI-Builder-Base-Windows-x64.zip）附带以下独立第三方工具链。各组件均保留原始版权并依各自上游许可证分发，**不适用本仓库 MIT 许可证**；底座包内已完整随附 LICENSES/、THIRD-PARTY.md、THIRD-PARTY-INVENTORY.json、SOURCE-ARCHIVES.json 及 	hird-party-sources/ 对应源码归档：
+- **离线底座包中的第三方工具**：GitHub Releases 发布的 Windows 通用底座压缩包（BH-LOCRENASCI-Builder-Base-Windows-x64.zip）附带以下独立第三方工具链。各组件均保留原始版权并依各自上游许可证分发，**不适用本仓库 MIT 许可证**；底座包内已完整随附 LICENSES/、THIRD-PARTY.md、THIRD-PARTY-INVENTORY.json、SOURCE-ARCHIVES.json 及 `third-party-sources/` 对应源码归档：
 
 | 第三方组件 | 许可与随附说明 |
 | --- | --- |
 | CPython 3.13.15 / 3.11 | PSF 及内含组件许可（见底座内 LICENSES/CPython-*） |
 | Temurin OpenJDK 17.0.20.1+1 | GPL-2.0 with Classpath Exception（随附 JDK 源码与构建脚本） |
-| Gradle 8.9 及缓存 Java 构件 | Apache-2.0 / MIT / BSD / EPL / CDDL 等（源码 JAR 位于 	hird-party-sources/maven） |
+| Gradle 8.9 及缓存 Java 构件 | Apache-2.0 / MIT / BSD / EPL / CDDL 等（源码 JAR 位于 `third-party-sources/maven`） |
 | Android API 35 与 Build Tools 34/35 | AOSP 及 Android SDK 条款，不含 Google Play 服务或专有附加组件；API 35 存根源码随附 |
 | Chaquopy 17.2.0 及 Android Python 运行库 | MIT / PSF / BSD / LLVM；libgfortran 为 GPL-3.0 with GCC Runtime Exception（对应源码随附） |
 | Zig 0.15.2 | MIT（含 LLVM / libc 等上游许可文件） |

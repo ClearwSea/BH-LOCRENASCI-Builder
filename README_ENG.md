@@ -8,13 +8,14 @@
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64-007ec6" alt="Platform">
     <img src="https://img.shields.io/badge/runtime-Python-3776ab" alt="Runtime">
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/v/release/ClearwSea/BH-LOCRENASCI-Builder" alt="Latest Release"></a>
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases"><img src="https://img.shields.io/github/downloads/ClearwSea/BH-LOCRENASCI-Builder/total" alt="Total Downloads"></a>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest"><img src="https://img.shields.io/github/v/release/ClearwSea/BH-LOCRENASCI-Builder" alt="Latest Release"></a>
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest"><img src="https://img.shields.io/github/downloads/ClearwSea/BH-LOCRENASCI-Builder/total" alt="Total Downloads"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/ClearwSea/BH-LOCRENASCI-Builder" alt="License"></a>
   </p>
 
   <p>
-    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases">🧱 Download Universal Base</a> ·
+    <a href="https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest">🧱 Download Universal Base</a> ·
+    <a href="#download-and-build">🚀 Download and build</a> ·
     <a href="#design-principles">🧭 Design</a> ·
     <a href="#repository-structure">📂 Structure</a> ·
     <a href="#open-source-scope--third-party-tools">⚖️ Third-Party Licenses</a> ·
@@ -38,6 +39,12 @@
 
 > [!NOTE]
 > **AI / LLM / Agent Entry**: Read the [Universal Agent Guide (English)](docs/agent-guide.en.md) ([简体中文](docs/agent-guide.md)) first. Always confirm with the user which version (e.g., 2017-V1.9 / 2018-V2.4) they want to play and which files they already have before starting.
+
+## Download and build
+
+1. Choose the latest release for [B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) or [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest). Check the required builder, download the main and supplemental ZIPs and verify them against `SHA256SUMS.txt`. Their version numbers may differ.
+2. Extract the [latest Windows x64 base](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest) or reuse a compatible installation. Run `构建器.exe`, import the main ZIP and open the build screen. Select the supplement there.
+3. Choose A32 for phones, X86 for emulators that run 32-bit x86 apps, or **全部构建** for two APKs with one shared resource ZIP. See the [installation guide](docs/agent-guide.en.md).
 
 ## Design Principles
 
