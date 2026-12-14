@@ -14,6 +14,9 @@ import tempfile
 import zipfile
 
 HOST_API = 1
+ARM32 = 'armeabi-v7a'
+ABIS = (ARM32, 'x86')
+LEGACY_TOOLCHAIN = 'windows-x64-6a5f8789cabcc3c4'
 MAX_BYTES = 128 * 1024 * 1024
 SUPPORTED_MAIN_FORMATS = ('BH2017-main', 'BH-LOCRENASCI-main')
 VERSION_RE = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?')
@@ -63,6 +66,33 @@ def compute_identity(manifest, manifest_raw):
     return f'{project}-{version}-{digest}'
 
 
+def validate_toolchain(manifest, base):
+    installed = read(base / 'base-manifest.json')
+    required = manifest.get('toolchain_id')
+    targets = manifest.get('supported_abis', [ARM32])
+    available = installed.get('supported_abis', [ARM32])
+    for values in (targets, available):
+        if (not isinstance(values, list) or not values or any(v not in ABIS for v in values)
+                or len(set(values)) != len(values)):
+            raise ValueError('架构清单无效')
+    # Only the pinned 1.0.0 ARM contract can cross the toolchain boundary.
+    legacy = (installed.get('base_version') == '1.1.0' and required == LEGACY_TOOLCHAIN
+              and targets == [ARM32] and installed.get('compatible_toolchain_ids') == [LEGACY_TOOLCHAIN])
+    if not isinstance(required, str) or not required or (required != installed['toolchain_id'] and not legacy):
+        raise ValueError('工具链版本不匹配，请使用该主包要求的基础包：' + str(required))
+    if not set(targets) <= set(available) or ('x86' in targets and required == LEGACY_TOOLCHAIN):
+        raise ValueError('此主包需要支持 x86 的新版基础包')
+    if 'x86' in targets:
+        files = installed.get('x86_files')
+        if not isinstance(files, dict) or not files:
+            raise ValueError('基础包缺少 x86 依赖清单')
+        for name, expected in files.items():
+            path = base / 'tools' / name
+            if (not path.resolve().is_relative_to((base / 'tools').resolve()) or not path.is_file()
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
+                raise ValueError('x86 依赖缺失或校验失败：' + name)
+
+
 def validate_manifest(manifest, base):
     fmt = manifest.get('format')
     if fmt not in SUPPORTED_MAIN_FORMATS or manifest.get('schema') != 1:
@@ -75,9 +105,7 @@ def validate_manifest(manifest, base):
             raise ValueError('主包缺少有效的 project 标识')
     if type(manifest.get('host_api')) is not int or manifest['host_api'] != HOST_API:
         raise ValueError('此主包需要更新构建器基础包')
-    base_manifest = read(base / 'base-manifest.json')
-    if base_manifest['toolchain_id'] != manifest.get('toolchain_id'):
-        raise ValueError('工具链版本不匹配，请使用该主包要求的基础包：' + str(manifest.get('toolchain_id')))
+    validate_toolchain(manifest, base)
     rows = manifest.get('files')
     if not isinstance(rows, list) or not 1 <= len(rows) <= 10000:
         raise ValueError('主包文件清单无效')
@@ -170,7 +198,10 @@ def import_main(base, archive):
         identity = compute_identity(manifest, manifest_raw)
         target = package_dir(base, identity)
         with tempfile.TemporaryDirectory(prefix='.import-', dir=packages) as temporary:
-            stage = Path(temporary)
+            # Publish from a unique directory. A previous interrupted import
+            # must never reserve a fixed staging name for this identity.
+            stage = Path(temporary) / 'payload'
+            stage.mkdir()
             for row in rows:
                 info = source.getinfo(row['path'])
                 if info.file_size != row['size'] or (info.external_attr >> 16) & 0o170000 == 0o120000:
@@ -185,10 +216,7 @@ def import_main(base, archive):
             if target.exists():
                 verify_installed(base, identity)
             else:
-                payload = packages / ('.ready-' + identity)
-                os.replace(stage, payload)
-                os.replace(payload, target)
-                stage.mkdir()
+                os.replace(stage, target)
     previous = read(state_path(base)) if state_path(base).is_file() else {}
     if previous.get('current') != identity:
         write(state_path(base), dict(current=identity, previous=previous.get('current')))
@@ -232,7 +260,7 @@ def main():
             messagebox.showinfo('构建器已打开', '请使用已经打开的构建器窗口。')
             return
     root = tk.Tk()
-    root.title('BH-LOCRENASCI · 通用离线构建器')
+    root.title('BH-LOCRENASCI · 通用离线构建器 ' + read(base / 'base-manifest.json').get('base_version', ''))
     root.geometry('700x360')
     status = tk.StringVar()
     selected_var = tk.StringVar()
@@ -266,7 +294,8 @@ def main():
         current = state.get('current')
         if current:
             _, manifest = verify_installed(base, current)
-            desc = describe_manifest(manifest)
+            desc = describe_manifest(manifest) + ' · ' + ' / '.join(
+                'A32' if abi == ARM32 else 'X86' for abi in manifest.get('supported_abis', [ARM32]))
             for lbl, ident in installed_map.items():
                 if ident == current:
                     selected_var.set(lbl)

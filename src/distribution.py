@@ -7,6 +7,8 @@ import argparse
 import copy
 import hashlib
 import json
+import io
+from email.parser import BytesParser
 from pathlib import Path
 import struct
 import zipfile
@@ -16,14 +18,18 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-def toolchain_id(source):
-    with zipfile.ZipFile(source) as archive:
-        rows = sorted((i.filename.split('/tools/', 1)[1], i.file_size, i.CRC)
-                      for i in archive.infolist() if '/tools/' in i.filename and not i.is_dir())
+def tools_identity(infos):
+    rows = sorted((i.filename.split('/tools/', 1)[1], i.file_size, i.CRC)
+                  for i in infos if '/tools/' in i.filename and not i.is_dir())
     return 'windows-x64-' + hashlib.sha256(encoded(rows)).hexdigest()[:16]
 
 
-def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', project=None, display_name=None):
+def toolchain_id(source):
+    with zipfile.ZipFile(source) as archive:
+        return tools_identity(archive.infolist())
+
+
+def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', project=None, display_name=None, supported_abis=None):
     rows = []
     app = Path(app).resolve()
     output = Path(output).resolve()
@@ -47,6 +53,8 @@ def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', proje
         if 'app/launch_gui.py' not in {r['path'] for r in rows}:
             raise ValueError('Source export is missing launch_gui.py')
         manifest = dict(format=fmt, schema=1, version=version, host_api=1, toolchain_id=tools, files=rows)
+        if supported_abis is not None:
+            manifest['supported_abis'] = list(supported_abis)
         if fmt == 'BH-LOCRENASCI-main':
             if not project:
                 raise ValueError('--project is required for BH-LOCRENASCI-main')
@@ -100,17 +108,98 @@ def _existing_toolchain_id(source):
         return manifest.get('toolchain_id')
 
 
-def base_package(source, output, host, launcher):
-    identity = _existing_toolchain_id(source) or toolchain_id(source)
+def _dual_overlay(source, tools):
+    """Only add locked inputs to the exact released v1.0.0 archive."""
+    lock = json.loads(Path(__file__).with_name('x86-dependencies.json').read_bytes())
+    with source.open('rb') as f:
+        digest = hashlib.sha256()
+        for block in iter(lambda: f.read(4 * 1024 * 1024), b''):
+            digest.update(block)
+    if digest.hexdigest() != lock['source_sha256'] or _existing_toolchain_id(source) != lock['legacy_id']:
+        raise ValueError('Expected the pinned v1.0.0 base ZIP')
+    gradle = 'android/gradle/gradle-8.9/'
+    repo = gradle + 'bh-x86-maven/'
+    added = {gradle+'init.d/bh-x86.gradle': Path(__file__).with_name('bh-x86.gradle').read_bytes()}
+    for item in lock['files']:
+        path = item['path']
+        raw = (tools / path).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != item['sha256']:
+            raise ValueError('Dependency checksum mismatch: ' + path)
+        added[path] = raw
+        if not path.startswith('wheelhouse/'):
+            added[repo + item['url'].split('/maven2/')[1]] = raw
+    # Resolve the POMs and standard library from the pinned ARM archive.
+    # No dependency on machine-specific module-artifact.bin records.
+    with zipfile.ZipFile(source) as z:
+        root = z.namelist()[0].split('/')[0] + '/tools/'
+        for group, artifact, version in [('com.chaquo.python', 'target', '3.11.17-0'),
+                                         ('com.chaquo.python.runtime', 'chaquopy', '17.2.0'),
+                                         ('com.chaquo.python.runtime', 'libchaquopy_java', '17.2.0')]:
+            module = f'{artifact}/{version}/'
+            prefix = root + 'android/gradle-user/caches/modules-2/files-2.1/' + group + '/' + module
+            suffixes = ['.pom', '-stdlib-pyc.zip'] if artifact == 'target' else ['.pom']
+            for suffix in suffixes:
+                filename = artifact + '-' + version + suffix
+                name, = [n for n in z.namelist() if n.startswith(prefix) and n.endswith('/'+filename)]
+                added[repo + group.replace('.', '/') + '/' + module + filename] = z.read(name)
+    return lock, added
+
+
+def _wheel_notices(new, root, inventory, filename, data):
+    notices = []
+    with zipfile.ZipFile(io.BytesIO(data)) as wheel:
+        metadata, = [n for n in wheel.namelist() if n.endswith('.dist-info/METADATA')]
+        fields = BytesParser().parsebytes(wheel.read(metadata))
+        for n in wheel.namelist():
+            if not n.endswith('/') and Path(n).name.lower().startswith(('license', 'notice', 'copying')):
+                name = 'LICENSES/packages/android-python/' + filename + '/' + n
+                new.writestr(root + name, wheel.read(n))
+                notices.append(name)
+    inventory['android_python_wheels'].append(dict(wheel=filename, name=fields['Name'],
+        version=fields['Version'], license=fields.get('License', ''), notices=notices))
+
+
+def base_package(source, output, host, launcher, *, x86_tools=None):
+    inherited = _existing_toolchain_id(source)
+    identity = inherited or toolchain_id(source)
+    extra = {}
+    if x86_tools is not None:
+        lock, added = _dual_overlay(source, x86_tools)
     with zipfile.ZipFile(source) as old, source.open('rb') as raw, zipfile.ZipFile(
             output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as new:
         root = old.infolist()[0].filename.split('/')[0] + '/'
+        if x86_tools is not None:
+            inventory = json.loads(old.read(root + 'THIRD-PARTY-INVENTORY.json'))
         for item in old.infolist():
             relative = item.filename[len(root):]
             if (relative.startswith('app/') or relative in ('app', 'README.md', 'CHANGELOG.md', 'builder_host.py', 'base-manifest.json')
                     or (relative.endswith('.exe') and '/' not in relative)):
                 continue
+            if x86_tools is not None and relative == 'THIRD-PARTY-INVENTORY.json':
+                continue
             copy_member(old, raw, new, item)
+        if x86_tools is not None:
+            for path, data in sorted(added.items()):
+                name = root + 'tools/' + path
+                if name in new.NameToInfo:
+                    raise ValueError('Overlay would replace an existing tool: ' + path)
+                new.writestr(name, data)
+                if path.endswith('.whl'):
+                    _wheel_notices(new, root, inventory, Path(path).name, data)
+            identity = tools_identity(new.infolist())
+            if identity == lock['legacy_id']:
+                raise ValueError('Expected distinct toolchain identities')
+            new.writestr(root + 'THIRD-PARTY-INVENTORY.json', encoded(inventory))
+            new.writestr(root + 'x86-dependencies.json', encoded(lock))
+            extra = dict(base_version='1.1.0', supported_abis=['armeabi-v7a', 'x86'],
+                         compatible_toolchain_ids=[lock['legacy_id']],
+                         x86_files={p: hashlib.sha256(b).hexdigest() for p, b in sorted(added.items())})
+        elif inherited:
+            # Preserve the capabilities on a host-only refresh.
+            previous = json.loads(old.read(root + 'base-manifest.json'))
+            for key in ('base_version', 'supported_abis', 'compatible_toolchain_ids', 'x86_files'):
+                if key in previous:
+                    extra[key] = previous[key]
         new.writestr(root + 'builder_host.py', Path(host).read_bytes())
         new.writestr(root + '构建器.exe', Path(launcher).read_bytes())
         new.writestr(root + 'base-manifest.json', encoded(dict(
@@ -119,10 +208,12 @@ def base_package(source, output, host, launcher):
             supported_main_formats=['BH2017-main', 'BH-LOCRENASCI-main'],
             schema=1,
             host_api=1,
-            toolchain_id=identity,
+            toolchain_id=identity, **extra,
         )))
+        note = ('本底座包含 A32 和 X86 离线依赖。可选目标由各版本主包提供。旧主包沿用 A32。\n'
+                if 'x86' in extra.get('supported_abis', []) else '')
         new.writestr(root + 'README.md', (
-            '# BH-LOCRENASCI 通用离线构建器基础包\n\n'
+            '# BH-LOCRENASCI 通用离线构建器基础包\n\n' + note +
             '解压后运行 `构建器.exe`，从对应版本子仓库下载并导入构建主包 ZIP（支持 2017 / 2018 等版本），再打开构建界面。\n'
             '工具链不变时只需更新或切换主包。补充资源包 ZIP 与原版客户端在各版本构建界面独立选择。\n'
             '`user-data/` 中的设置、日志和签名密钥请妥善保留。\n'
@@ -134,6 +225,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--app', type=Path)
     parser.add_argument('--tools-from', type=Path)
+    parser.add_argument('--x86-tools', type=Path, help='Pinned x86 additions for the v1.0.0 source ZIP')
+    parser.add_argument('--supported-abis', nargs='+', choices=['armeabi-v7a', 'x86'])
     parser.add_argument('--base-manifest', type=Path)
     parser.add_argument('--main-only', action='store_true')
     parser.add_argument('--base-only', action='store_true')
@@ -146,6 +239,8 @@ def main():
     parser.add_argument('--display-name')
     parser.add_argument('--main-filename')
     args = parser.parse_args()
+    if args.main_only and (args.base_only or args.x86_tools):
+        parser.error('--main-only cannot change the base')
     args.output.mkdir(parents=True, exist_ok=True)
     result = {}
     if args.main_only:
@@ -158,16 +253,21 @@ def main():
     else:
         if not all((args.tools_from, args.host, args.launcher)):
             parser.error('Base packaging requires --tools-from, --host and --launcher')
-        identity = toolchain_id(args.tools_from)
         result['base'] = base_package(
             args.tools_from,
             args.output / 'BH-LOCRENASCI-Builder-Base-Windows-x64.zip',
             args.host,
-            args.launcher,
+            args.launcher, x86_tools=args.x86_tools,
         )
+        identity = result['base']['toolchain_id']
+        with zipfile.ZipFile(args.output / 'BH-LOCRENASCI-Builder-Base-Windows-x64.zip') as archive:
+            base = json.loads(archive.read(next(n for n in archive.namelist() if n.endswith('/base-manifest.json'))))
     if not args.base_only:
         if not args.app or not args.version:
             parser.error('Main packaging requires --app and --version')
+        if args.supported_abis and (len(set(args.supported_abis)) != len(args.supported_abis)
+                                    or not set(args.supported_abis) <= set(base.get('supported_abis', ['armeabi-v7a']))):
+            parser.error('Requested ABIs are duplicated or unsupported by the base')
         fname = args.main_filename or f'{args.project or "BH2017"}-Builder-Main-v{args.version}.zip'
         result['main'] = main_package(
             args.app,
@@ -176,7 +276,7 @@ def main():
             identity,
             fmt=args.format,
             project=args.project,
-            display_name=args.display_name,
+            display_name=args.display_name, supported_abis=args.supported_abis,
         )
     print(json.dumps(result, ensure_ascii=False))
 

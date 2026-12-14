@@ -1,0 +1,41 @@
+{
+  "source_sha256": "95a1b49908cc7cc35766f6a2d269eae661a2e6a7a41761bd2b0ff0be0d365d88",
+  "legacy_id": "windows-x64-6a5f8789cabcc3c4",
+  "files": [
+    {
+      "path": "android/gradle-user/caches/modules-2/files-2.1/com.chaquo.python.runtime/libchaquopy_java/17.2.0/f7fc62227e578b315ea73a0b2bf579d5b06d157f/libchaquopy_java-17.2.0-3.11-x86.so",
+      "sha256": "95a5e84e137fe0bb5fcd4a9a1ae0b6926a0e93cfdd07af5315f308c67bfb4ecd",
+      "url": "https://repo.maven.apache.org/maven2/com/chaquo/python/runtime/libchaquopy_java/17.2.0/libchaquopy_java-17.2.0-3.11-x86.so"
+    },
+    {
+      "path": "android/gradle-user/caches/modules-2/files-2.1/com.chaquo.python.runtime/chaquopy/17.2.0/cb88cf25b36fe9d157b229511c10579874f38973/chaquopy-17.2.0-3.11-x86.so",
+      "sha256": "6081a9a100420862721245cfacd46d7911c82ef4483938ed43aa8a2b2d19b459",
+      "url": "https://repo.maven.apache.org/maven2/com/chaquo/python/runtime/chaquopy/17.2.0/chaquopy-17.2.0-3.11-x86.so"
+    },
+    {
+      "path": "android/gradle-user/caches/modules-2/files-2.1/com.chaquo.python/target/3.11.17-0/82381e3fb5d8b42655e0e68b5830ce6df0979a5c/target-3.11.17-0-x86.zip",
+      "sha256": "03cc81afd7b7b8063249c871d62c1a26b1776aee3783e7c1cd914ed3b4c1d67c",
+      "url": "https://repo.maven.apache.org/maven2/com/chaquo/python/target/3.11.17-0/target-3.11.17-0-x86.zip"
+    },
+    {
+      "path": "wheelhouse/numpy-1.26.2-0-cp311-cp311-android_21_x86.whl",
+      "sha256": "9ab6dcfd5f34fb8d80adabd7be2ad2aaf87dc970b20032dd7accdf57f8c2c121",
+      "url": "https://chaquo.com/pypi-13.1/numpy/numpy-1.26.2-0-cp311-cp311-android_21_x86.whl"
+    },
+    {
+      "path": "wheelhouse/chaquopy_libcxx-180000-0-py3-none-android_24_x86.whl",
+      "sha256": "5290361edfe156411ddab9c408bcd221e7f32892990edd55b6ee72c71b9da44c",
+      "url": "https://chaquo.com/pypi-13.1/chaquopy-libcxx/chaquopy_libcxx-180000-0-py3-none-android_24_x86.whl"
+    },
+    {
+      "path": "wheelhouse/chaquopy_libgfortran-4.9-0-py3-none-android_16_x86.whl",
+      "sha256": "c9403bcc7df69b0f87c6352dffc97bb2d956c35b1f5d15a220058495c2f73824",
+      "url": "https://chaquo.com/pypi-13.1/chaquopy-libgfortran/chaquopy_libgfortran-4.9-0-py3-none-android_16_x86.whl"
+    },
+    {
+      "path": "wheelhouse/chaquopy_openblas-0.2.20-5-py3-none-android_16_x86.whl",
+      "sha256": "4ebf60854e0a56d1011a793b839172f8cb0d58633ea63cbfc66a122113fb32ec",
+      "url": "https://chaquo.com/pypi-13.1/chaquopy-openblas/chaquopy_openblas-0.2.20-5-py3-none-android_16_x86.whl"
+    }
+  ]
+}

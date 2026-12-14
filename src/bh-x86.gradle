@@ -1,0 +1,18 @@
+// This is installed under the bundled Gradle distribution's init.d only.
+// Project-specific GRADLE_USER_HOME copies must not determine availability.
+if (gradle.startParameter.projectProperties['server19Abi'] == 'x86') {
+    def repo = new File(gradle.gradleHomeDir, 'bh-x86-maven')
+    gradle.beforeSettings { settings ->
+        [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repos ->
+            repos.maven {
+                name = 'BHOfflineX86'
+                url = repo.toURI()
+                content {
+                    includeVersion 'com.chaquo.python', 'target', '3.11.17-0'
+                    includeVersion 'com.chaquo.python.runtime', 'chaquopy', '17.2.0'
+                    includeVersion 'com.chaquo.python.runtime', 'libchaquopy_java', '17.2.0'
+                }
+            }
+        }
+    }
+}
