@@ -191,7 +191,7 @@ def base_package(source, output, host, launcher, *, x86_tools=None):
                 raise ValueError('Expected distinct toolchain identities')
             new.writestr(root + 'THIRD-PARTY-INVENTORY.json', encoded(inventory))
             new.writestr(root + 'x86-dependencies.json', encoded(lock))
-            extra = dict(base_version='1.1.0', supported_abis=['armeabi-v7a', 'x86'],
+            extra = dict(base_version='1.1.1', supported_abis=['armeabi-v7a', 'x86'],
                          compatible_toolchain_ids=[lock['legacy_id']],
                          x86_files={p: hashlib.sha256(b).hexdigest() for p, b in sorted(added.items())})
         elif inherited:
@@ -200,6 +200,8 @@ def base_package(source, output, host, launcher, *, x86_tools=None):
             for key in ('base_version', 'supported_abis', 'compatible_toolchain_ids', 'x86_files'):
                 if key in previous:
                     extra[key] = previous[key]
+        if extra.get('base_version') == '1.1.0' and 'x86' in extra.get('supported_abis', []):
+            extra['base_version'] = '1.1.1'
         new.writestr(root + 'builder_host.py', Path(host).read_bytes())
         new.writestr(root + '构建器.exe', Path(launcher).read_bytes())
         new.writestr(root + 'base-manifest.json', encoded(dict(

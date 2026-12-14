@@ -76,7 +76,7 @@ def validate_toolchain(manifest, base):
                 or len(set(values)) != len(values)):
             raise ValueError('架构清单无效')
     # Only the pinned 1.0.0 ARM contract can cross the toolchain boundary.
-    legacy = (installed.get('base_version') == '1.1.0' and required == LEGACY_TOOLCHAIN
+    legacy = (installed.get('base_version') in ('1.1.0', '1.1.1') and required == LEGACY_TOOLCHAIN
               and targets == [ARM32] and installed.get('compatible_toolchain_ids') == [LEGACY_TOOLCHAIN])
     if not isinstance(required, str) or not required or (required != installed['toolchain_id'] and not legacy):
         raise ValueError('工具链版本不匹配，请使用该主包要求的基础包：' + str(required))
@@ -232,6 +232,46 @@ def rollback(base):
     write(state_path(base), dict(current=previous, previous=state['current']))
 
 
+# Only the published main with this manifest needs the Windows copy adapter.
+B24_LONG_PATH_MAIN = 'bh3-2018-0.2.0-abi1-0cc025a98ec2e95a1555699d4007027604c5dde1f5da72f6bb5a11453f072dbf'
+
+
+def extended_path(path):
+    import ntpath
+    value = ntpath.normpath(os.fspath(path))
+    if value.startswith(('\\\\?\\', '\\\\.\\')):
+        return value
+    if value.startswith('\\\\'):
+        return '\\\\?\\UNC\\' + value[2:]
+    drive, rest = ntpath.splitdrive(value)
+    if not drive or not rest.startswith('\\'):
+        raise ValueError('构建缓存需要绝对路径')
+    return '\\\\?\\' + value
+
+
+class WindowsBuildFiles:
+    """Module-local adapter. Never change shutil globally or pass prefixes to Java."""
+    def __getattr__(self, name):
+        import shutil
+        return getattr(shutil, name)
+
+    def copytree(self, src, dst, **options):
+        import shutil
+        shutil.copytree(extended_path(src), extended_path(dst), **options)
+        return dst
+
+
+def launch_b24(entry, base):
+    import runpy
+    # Keep the original entry and CLI contract; scope the compatibility fix to
+    # this child process and the verified package's build module.
+    sys.path.insert(0, str(entry.parent / 'src'))
+    from packager24 import build as module
+    module.shutil = WindowsBuildFiles()
+    sys.argv = [str(entry), str(base)]
+    runpy.run_path(str(entry), run_name='__main__')
+
+
 def build_launch_command(base, identity):
     path, manifest = verify_installed(base, identity)
     env = os.environ.copy()
@@ -240,6 +280,8 @@ def build_launch_command(base, identity):
     env.update(PYTHONNOUSERSITE='1', PYTHONUTF8='1')
     pythonw = base / 'tools/python/pythonw.exe'
     cmd = [str(pythonw), '-B', '-s', str(path / 'app/launch_gui.py'), str(base)]
+    if os.name == 'nt' and identity == B24_LONG_PATH_MAIN:
+        cmd[3:3] = [str(base / 'builder_host.py'), '--b24-long-paths']
     return cmd, path / 'app', env, manifest
 
 
@@ -381,4 +423,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 4 and sys.argv[1] == '--b24-long-paths':
+        launch_b24(Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        main()
