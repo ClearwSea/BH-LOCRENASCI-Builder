@@ -37,14 +37,23 @@
 
 ---
 
-> [!NOTE]
-> **AI / LLM / Agent Entry**: Read the [Universal Agent Guide (English)](docs/agent-guide.en.md) ([简体中文](docs/agent-guide.md)) first. Always confirm with the user which version (e.g., 2017-V1.9 / 2018-V2.4) they want to play and which files they already have before starting.
+## New here? Ask an agent to help
 
-## Download and build
+Send this repository link to an agent that can operate your computer and paste this request.
 
-1. Choose the latest release for [B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) or [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest). Check the required builder, download the main and supplemental ZIPs and verify them against `SHA256SUMS.txt`. Their version numbers may differ.
-2. Extract the [latest Windows x64 base](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest) or reuse a compatible installation. Run `构建器.exe`, import the main ZIP and open the build screen. Select the supplement there.
-3. Choose A32 for phones, X86 for emulators that run 32-bit x86 apps, or **全部构建** for two APKs with one shared resource ZIP. See the [installation guide](docs/agent-guide.en.md).
+> Read the Agent Guide. Find out what I want to play, check my device before downloading, and reuse the files I have. Help me build and install the game. If I need to obtain a file myself, tell me which one, why and where to look.
+
+[Agent Guide](docs/agent-guide.en.md) · [简体中文](docs/agent-guide.md)
+
+## Build it yourself
+
+1. Pick a game release below. The project directory above also includes planned versions. Check the game README for original inputs before downloading. B29 uses a Japanese APK, a 190 OBB and Chinese client files. It does not need 7.x PC files.
+
+   [B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) · [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest) · [B29 JP 2.9 + Chinese resources](https://github.com/ClearwSea/BH2019-LOCRENASCI-B29/releases/latest)
+
+2. Get the main and supplemental ZIPs from the selected release. Their versions may differ. Check the required Base and verify each download with its release’s `SHA256SUMS.txt`.
+3. Reuse a compatible Base or extract the [Windows x64 Base](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest) so the launcher is at `C:\B\构建器.exe`. Import the main ZIP via **导入构建主包**. Select the supplement and original inputs in the build window.
+4. Choose A32 for a phone running 32-bit ARM apps or X86 for a compatible 32-bit x86 emulator. **全部构建** builds both. Install the matching APK and import its companion ZIP from the same run in the launcher.
 
 ## Design Principles
 

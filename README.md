@@ -49,14 +49,23 @@
 
 ---
 
-> [!NOTE]
-> **AI / LLM / Agent 入口**：如果你是 AI/LLM/Agent，请先阅读 [Agent 使用说明：构建与游玩（通用版）](docs/agent-guide.md)（[English](docs/agent-guide.en.md)），**先与用户确认目标版本（如 2017-V1.9 / 2018-V2.4）与已有材料**，再按通用底座 + 版本主包流程协助构建与安装。
+## 第一次玩？可以让 Agent 协助安装
 
-## 下载与构建
+把本仓库链接和下面这段话一起发给能操作电脑的 Agent。
 
-1. 选择目标游戏的最新发布页：[B19 国服 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) 或 [B24 东南亚服 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest)。下载该页的构建主包和补充包，核对底座要求及 `SHA256SUMS.txt`。两种包的版本号可以不同。
-2. 解压[最新 Windows x64 底座](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest)，运行 `构建器.exe`，点击「导入构建主包」并打开构建界面。补充包在构建界面选择。已有兼容底座可复用。
-3. 手机选 A32，支持 32 位 x86 的模拟器选 X86。选择「全部构建」可生成两个 APK 和一份共用资源包。安装步骤见[构建与游玩指南](docs/agent-guide.md)。
+> 请阅读 Agent 使用指南，先弄清我想玩哪个版本，下载前检查设备是否适合，尽量复用已有文件。帮我构建并安装游戏。如果需要我自己找文件，请告诉我要找哪个、为什么需要、去哪里找。
+
+[中文 Agent 使用指南](docs/agent-guide.md) · [English](docs/agent-guide.en.md)
+
+## 自己下载与构建
+
+1. 从下方选择游戏发布页。上方项目目录也包含筹备中的版本。先看子仓 README，确认能备齐原始材料。B29 使用日服 APK、190 OBB 和国服外置资源，无需 7.x PC 文件。
+
+   [B19 国服 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) · [B24 东南亚服 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest) · [B29 日服 2.9＋中文资源](https://github.com/ClearwSea/BH2019-LOCRENASCI-B29/releases/latest)
+
+2. 在所选发布页下载构建主包和补充包，两者版本号可以不同。核对底座要求，并用各自发布页的 `SHA256SUMS.txt` 校验下载文件。
+3. 复用兼容底座，或解压 [Windows x64 底座](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest)，让启动程序直接位于 `C:\B\构建器.exe`。点击「导入构建主包」选择主包 ZIP，再到构建界面选择补充包和原始材料。
+4. 能运行 32 位 ARM 应用的手机选 A32，支持 32 位 x86 应用的模拟器选 X86。「全部构建」可同时生成两种 APK。安装对应 APK 后，在启动页导入同次生成的配套资源 ZIP。
 
 ## 设计原则
 

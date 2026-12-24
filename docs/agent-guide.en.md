@@ -1,45 +1,82 @@
-# Agent Guide: Building and Playing (BH-TIMEMACHINE Universal)
+# Build and play with an agent
 
-**For players and assistants.** Use this guide for version selection, download checks, installation and play. For changes to a game project, use its own development instructions. [B19 quick reference](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.en.md) · [B19 development](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/AGENTS.md)
+[简体中文](agent-guide.md) · [Project directory](../README_ENG.md)
 
-This guide is for AI / LLM / Agents helping users download, build, install, and play **BH-TIMEMACHINE** offline editions. All version repositories share the universal Windows x64 offline builder base (`BH-LOCRENASCI-Builder`) and import the target version main package.
+## 00 · Start with the outcome
 
-## 0. First Step: Confirm Version and Goal with the User (Mandatory)
+Use the capabilities and permissions available. With chat alone, guide one step at a time using screenshots. With web access, verify releases and sources. With computer access, inspect files and run the build. With device access, install and test if requested. Do not claim actions you cannot verify.
 
-Never assume the user already knows which repositories or versions exist in this series. Before downloading or giving instructions, **explicitly list available versions and confirm these three points**:
+## 01 · Decide what the user needs
 
-1. **Which version do they want to play?**
-   - **B19 (CN 1.9)** — [latest release and downloads](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest)
-   - **B24 (SEA 2.4 and CN Trial 2.4)** — [latest release and downloads](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest)
-   - **Universal Windows x64 builder** — [latest base](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest) for both projects.
-2. **What is their goal?** Building & playing on Android, or reading/modifying source code? (If they just want to play, go straight to building.)
-3. **Which files do they already have?** Source repos, the Windows builder base ZIP, main package ZIPs, and supplemental ZIPs **cannot** be installed directly as Android APKs, and original game clients / 7.x resources are not hosted here.
+Use what they have told you. Ask only what changes the next step. If undecided, ask which era they remember and what device they have. An existing APK and matching ZIP can go straight to §10. For updates protect saves and keys first. For failures start at §11. For build-only requests stop after checking the outputs.
 
-## 1. Check GitHub Connectivity First
+Match detail to the conversation. Give beginners one action, a direct source and the exact filename. Give regular users a checklist. Offer technical users hashes, toolchain identity, parameters and logs. Keep the same checks for everyone.
 
-Before downloading large Release assets (base ZIP ~1.1 GiB, supplements hundreds of MiB), run a bounded connectivity probe (~10s connect timeout, ~20s total, reading 1–4 MiB via Range). If timeouts repeat or speed stays below ~200 KiB/s, **explicitly tell the user that GitHub connectivity is poor**, share observed metrics, and suggest practical alternatives. Never send credentials, signing keys, or saves to third-party relays, and verify downloads against `SHA256SUMS.txt`.
+## 02 · Find a playable release
 
-## 2. Environment & Device Checks
+[B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) · [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest) · [B29 JP 2.9 + Chinese resources](https://github.com/ClearwSea/BH2019-LOCRENASCI-B29/releases/latest)
 
-- **PC**: Use the published Windows x64 builder base. Do not rewrite Windows paths for Linux/macOS and claim they work. Reserve **20 GiB** extra free disk space (**30+ GiB** for multiple builds).
-- **Android device** — Choose A32 for phones with 32-bit ARM support or working system translation. X86 requires an emulator that runs 32-bit x86 apps. For experimental B24 X86 support, LDPlayer 9 on Android 9 is recommended. The project does not supply TANGO.
-- **Install mode**: Overwrite updates require exporting the save from the launcher first and keeping the original signing key.
+Check the directory for newer projects. Confirm that the selected latest stable release has a main package, its required assets and a compatible Base. A repository alone does not confirm availability. If access fails, report what could not be verified.
 
-## 3. Required Inputs by Version
+## 03 · Check the device before large downloads
 
-Check the selected game release for the minimum base requirement. Reuse a compatible base or get `BH-LOCRENASCI-Builder-Base-Windows-x64.zip` from the [latest builder release](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest). Download both game ZIPs from the selected release. Their version numbers may differ. Check each file against its release’s `SHA256SUMS.txt`. Reuse a matching supplement.
+Read the selected project's tested devices, compatibility notes and release caveats. Match the exact model, OS and game branch. With permission check Android settings or ADB `getprop ro.product.cpu.abilist32`. Check storage, existing installation and, for connection problems, system proxy settings.
 
-| Version | Main & Supplemental Packages (Version Releases) | User-Provided Original Inputs | Build Outputs |
-| --- | --- | --- | --- |
-| [B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/releases/latest) | `B19-Builder-Main-*.zip` and the listed `Supplements` ZIP | CN 1.9 APK, CN Trial 2.4 APK, 7.x PC `StreamingAssets` containing `Audio/` and `Video/` | Target APK and `client-videos.zip` |
-| [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24/releases/latest) | `B24-Builder-Main-*.zip` and the listed `Supplements` ZIP | SEA 2.4 XAPK, CN Trial 2.4 APK, 7.x PC `StreamingAssets` containing `Video/` | Target APK and `client-videos-24.zip` |
+- **A32** needs 32-bit ARM execution. Native support on only some cores can limit performance. A working translation layer such as TANGO may help. The project does not supply it. A 64-bit label or an ABI list alone cannot prove compatibility.
+- On recent Huawei devices check whether the actual system runs Android APKs. Check model-specific reports for Kirin and Dimensity devices. If APKs cannot run or no viable 32-bit environment exists, recommend a tested emulator first. For uncertain cases explain the risk before downloading.
+- **X86** requires 32-bit x86 app support. Consult the game's emulator tests. B24 lists LDPlayer 9 on Android 9 as experimental. B29 requires Android 7.0 or later.
 
-If the user does not know where to find clients or 7.x resources, share the third-party reference video IDs from the target repo README (1.9 APK: `BV1UU4u6yE8R`; 2.4 reference: `BV1zJ411N7Qz`; 7.x PC assets: `BV1xCpPezEeM`), explicitly noting these are **reference videos—not files to download directly**. Never fabricate download links.
+## 04 · Check the PC and existing files
 
-## 4. Base Setup, Switching & Phone Install
+Use Windows x64. Check write, extraction and execution permissions, a short writable output path, non-ASCII user and temporary paths, and free space. Budget 20 GiB beyond inputs and tools for a full run, 30 GiB or more for repeats, subject to the game README. Inspect supplied folders, Downloads, Desktop and the current workspace within scope. Identify files by contents and checksums before downloading again.
 
-1. Extract `BH-LOCRENASCI-Builder-Base-Windows-x64.zip` to a short path (e.g., `C:\BH3Builder`; root `BH-LOCRENASCI-Builder/`). When replacing the base, back up and copy the entire `user-data/` (especially `user-data/keys`) into the new base root first.
-2. In `构建器.exe`, import the main ZIP and open the build screen. Select the client files, PC assets, supplement and output location. Choose A32 or X86, or select **全部构建** for two APKs with a shared resource ZIP. Check both results in the build receipt. You can switch packages or roll back. Always verify checksums and toolchain compatibility.
-3. Transfer the built APK and **same-build video ZIP** (`client-videos.zip` for 2017, `client-videos-24.zip` for 2018) to the phone or emulator. Before overwriting an existing install, export the save outside the app directory and keep the original signing key.
-4. Check the launcher’s `[A32]` or `[X86]` label. Export your save before switching builds. Import the same-build resource ZIP without extracting it. Create or import a save and log in offline. For B24 phone verification on LDPlayer, confirm, deny the system phone permission and confirm the in-game prompt.
-5. In final delivery, report the version, APK/video paths and SHA-256 hashes, signing key backup location, verified vs. pending checks, and concise next steps.
+Example for a beginner: “Your phone supports A32. I found the Base and both ZIPs. I still need the SEA XAPK. Here is the B24 source page. I can verify the other files meanwhile.”
+
+## 05 · Test download access
+
+From the actual download environment check GitHub pages, release assets and relevant third-party hosts separately. Request a 1–4 MiB range and cap the read even if Range is ignored. Allow about 10 seconds per probe and 20 seconds total. Report repeated timeouts, disconnects or sustained speeds below 200 KiB/s with the affected host and measured result. Offer resume, a browser or the user's existing proxy. Keep TLS verification on and never forward credentials, saves or keys to mirrors.
+
+## 06 · Get the original inputs
+
+[B19 CN 1.9](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19) · [B24 SEA 2.4](https://github.com/ClearwSea/BH2018-LOCRENASCI-B24) · [B29 JP 2.9 + Chinese resources](https://github.com/ClearwSea/BH2019-LOCRENASCI-B29)
+
+The project distributes adaptation tools. Original game assets belong to their respective rights holders and are supplied locally. Follow the selected README for current sources, which may be archives, shared drives, distribution sites or video descriptions. Explain what each file supplies. Confirm the source and any login or download requirements with the user. Links may expire or files may differ. Avoid extra installers and check files before use. Never invent URLs.
+
+| Game | Inputs in addition to main and supplement | ZIP for the device |
+|---|---|---|
+| B19 | CN 1.9 APK for the game, CN trial 2.4 APK for reference data, 7.x PC `StreamingAssets` directly containing `Audio/` and `Video/` | `client-videos.zip` |
+| B24 | SEA 2.4 XAPK including expansion data, CN trial 2.4 reference APK, 7.x PC `StreamingAssets` containing `Video/` | `client-videos-24.zip` |
+| B29 | JP 2.9 APK, intact `main.190.com.miHoYo.bh3rdJP.obb` for game data, CN 2.9 external `files` directory | `client-resources.zip` |
+
+## 07 · Verify the downloads
+
+Skip GitHub source archives for play. Get Builder Main and Supplements from the same game release even if versions differ. Verify published assets against their own `SHA256SUMS.txt` with `Get-FileHash -Algorithm SHA256`. Reuse identical supplements. Respect required checks versus reference hashes. B29's APK may trigger a reference warning, but the OBB must match exactly. Keep the original APK as build input.
+
+## 08 · Install the Base and protect keys
+
+Reuse a compatible Base or extract the [Windows x64 Base](https://github.com/ClearwSea/BH-LOCRENASCI-Builder/releases/latest) once to a short path such as `C:\B\构建器.exe`. Avoid nested folders. Before replacing it, back up and migrate `user-data/`, especially `keys/`. A blank key path uses a local generated key. Preserve the original key for updates. Never publish it or its password.
+
+## 09 · Build the requested target
+
+Import the intact main ZIP with **导入构建主包**, select the correct project, then **打开构建界面**. Select §06 inputs, supplement ZIP and output directory. Check paths. Build the requested ABI or **全部构建** for both. Check each result and the shared ZIP. B29 records `receipt.json`. Switch imported versions or use **恢复上一版** if needed. Never edit manifests to bypass validation.
+
+## 10 · Install and play
+
+Export the save outside the app before updating. Confirm permission before uninstalling or replacing data. Install the matching built APK, check [A32] or [X86] and import the unopened §06 ZIP from that same build in the launcher. B29 requires reimport after updates. Import `account.json` only if requested. Leave agreement decisions to the user. On B24 LDPlayer, if phone verification appears, confirm the prompt, deny phone permission and confirm the in-game notice. Verify entry to the playable bridge.
+
+## 11 · Diagnose the first failure
+
+Preserve the original run and inspect logs yourself when accessible. Ask for the first relevant error and log path if needed. Retry the failed step after correction.
+
+- Import or toolchain mismatch: verify main ZIP, Base requirement and checksums.
+- WinError 206: shorten paths. WinError 3: check incomplete extraction, missing files and path length.
+- For local Gradle builds, inspect the failing target's `android-host.log` after `android-host failed`. For non-ASCII errors check the actual project path. B19 may need process-only short ASCII TEMP/TMP. B24 also needs a short ASCII output path. For `No matching distribution` check offline dependencies for the selected ABI.
+- Partial success: retain good outputs and check each receipt. Install failures: check ABI, space and signing identity. Startup failures: check companion ZIP, local service logs and proxy settings.
+
+## 12 · Report the verified outcome
+
+Distinguish inputs ready, built, installed, resources loaded and playable. Give the highest verified step and next action first. Include game and package versions, APK and ZIP locations and SHA-256, key backup location if known, tests and gaps. Example: “X86 build verified. No device connected. Installation and gameplay remain untested.”
+
+## 13 · Keep guidance current
+
+Use latest game releases for Base requirements and the game README for inputs and devices. For development follow that repository's AGENTS.md where available and the [main package contract](main-package-contract.md).
