@@ -52,7 +52,7 @@
 
 **先查本地。缺哪份就给哪份的可点击页面、选择依据和下一步。** 不要只报扩展名或让用户继续找。页面打不开时仍给出下面的参考链接，说明哪一步没能验证，必要时请对方发遮住账号的截图。第三方页面会变化，核对版本并避开广告和下载助手。视频只用于查简介。
 
-- **B24 第一项 SEA24** → [Uptodown 指定历史版本](https://honkai-impact-3.en.uptodown.com/android/download/91139047)。认准 Honkai Impact 3 (SEA) **2.4.0**、**1.38 GB**、包名 `com.miHoYo.bh3oversea`。不要选站点最新版。页面写 APK，文件也可能以 `.apk` 结尾。若第一栏仍写 XAPK，指的是文件内部结构，不用另找 .xapk 文件。只读查看 ZIP 目录应同时有下列两个成员。完整外层文件直接选入第一栏，不改名、不解压、不单取内层 APK。
+- **B24 第一项 SEA24** → [Uptodown 指定历史版本](https://honkai-impact-3.en.uptodown.com/android/download/91139047)。认准 Honkai Impact 3 (SEA) **2.4.0**、**1.38 GB**、包名 `com.miHoYo.bh3oversea`。不要选站点最新版。只读查看 ZIP 目录应同时有下列两个成员。完整外层文件直接选入第一栏，不改名、不解压、不单取内层 APK。
 - **B19 和 B24 第二项 DEMO24** → [国服 2.4 演示版视频简介](https://www.bilibili.com/video/BV1zJ411N7Qz/)，按简介进入百度网盘，取单独的体验版 APK，直接选择。示例名 `bh3-2.4.0-reference.apk`。不能替代 SEA24。
 - **B19 第一项 CN19** → [国服 1.9 视频简介](https://www.bilibili.com/video/BV1UU4u6yE8R/)，从夸克分享取原版 APK，直接选择。示例名 `android_versions_v1_9.apk`。示例名来自本地，网盘可能不同。
 - **B19 和 B24 第三项** → [7.0 PC 视频简介](https://www.bilibili.com/video/BV1xCpPezEeM/)，按简介取天翼或迅雷分享及访问码。天翼样本 37,956,872,714 字节。找 `BH3_Data/StreamingAssets`，保留 `Video/*.usm`，仅 B19 还需 `Audio/GeneratedSoundBanks/Windows/*.pck`。选择它们的共同根目录 `StreamingAssets`。本地完整目录样本约为 B24 6.24 GiB、B19 17.44 GiB，另留构建空间。
