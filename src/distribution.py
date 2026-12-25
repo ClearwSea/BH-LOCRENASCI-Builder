@@ -11,6 +11,7 @@ import io
 from email.parser import BytesParser
 from pathlib import Path
 import struct
+import sys
 import zipfile
 
 
@@ -29,10 +30,32 @@ def toolchain_id(source):
         return tools_identity(archive.infolist())
 
 
-def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', project=None, display_name=None, supported_abis=None):
+def release_reminder(app=None):
+    """Release-time guidance only. No module discovery or runtime coupling in the host."""
+    if app is None:
+        print('[Base 发版] 复核 2018 主包的普通与工程模式，保留 host_api、双架构及 user-data。'
+              '魔术手观测模块独立安装，勿并入 Base。见 docs/main-package-contract.md。', file=sys.stderr)
+        return
+    root = Path(app) / 'src/packager24'
+    entries = (root / '__main__.py', root / 'desktop.py', root / 'build.py')
+    advertised = [p.is_file() and b'magichand' in p.read_bytes().lower() for p in entries]
+    bridge = root / 'observation'
+    if not any(advertised) and not bridge.exists():
+        print('[bh3-2018] 这是未声明魔术手工程模式的主包。旧版可继续打包，新版请核对游戏侧导出清单。',
+              file=sys.stderr)
+        return
+    if not all(advertised) or not (bridge / '__init__.py').is_file():
+        raise ValueError('Incomplete B24 engineering mode: check CLI, desktop, build and observation export')
+    print('[bh3-2018] 检出工程模式入口。发版前核对当前源码清单、无模块普通包与双架构观测包。'
+          '观测模块和独立签名留在本机。', file=sys.stderr)
+
+
+def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', project=None, display_name=None, supported_abis=None, host_mode=None):
     rows = []
     app = Path(app).resolve()
     output = Path(output).resolve()
+    if project == 'bh3-2018':
+        release_reminder(app)
     with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(app.rglob('*')):
             relative = path.relative_to(app)
@@ -55,6 +78,10 @@ def main_package(app, output, version, tools, *, fmt='BH-LOCRENASCI-main', proje
         manifest = dict(format=fmt, schema=1, version=version, host_api=1, toolchain_id=tools, files=rows)
         if supported_abis is not None:
             manifest['supported_abis'] = list(supported_abis)
+        if host_mode is not None:
+            if host_mode not in ('source', 'prebuilt'):
+                raise ValueError('Unsupported host_mode: ' + str(host_mode))
+            manifest['host_mode'] = host_mode
         if fmt == 'BH-LOCRENASCI-main':
             if not project:
                 raise ValueError('--project is required for BH-LOCRENASCI-main')
@@ -160,6 +187,7 @@ def _wheel_notices(new, root, inventory, filename, data):
 
 
 def base_package(source, output, host, launcher, *, x86_tools=None):
+    release_reminder()
     inherited = _existing_toolchain_id(source)
     identity = inherited or toolchain_id(source)
     extra = {}
@@ -200,8 +228,8 @@ def base_package(source, output, host, launcher, *, x86_tools=None):
             for key in ('base_version', 'supported_abis', 'compatible_toolchain_ids', 'x86_files'):
                 if key in previous:
                     extra[key] = previous[key]
-        if extra.get('base_version') == '1.1.0' and 'x86' in extra.get('supported_abis', []):
-            extra['base_version'] = '1.1.1'
+        if extra.get('base_version') in ('1.1.0', '1.1.1') and 'x86' in extra.get('supported_abis', []):
+            extra['base_version'] = '1.1.2'
         new.writestr(root + 'builder_host.py', Path(host).read_bytes())
         new.writestr(root + '构建器.exe', Path(launcher).read_bytes())
         new.writestr(root + 'base-manifest.json', encoded(dict(
@@ -229,6 +257,7 @@ def main():
     parser.add_argument('--tools-from', type=Path)
     parser.add_argument('--x86-tools', type=Path, help='Pinned x86 additions for the v1.0.0 source ZIP')
     parser.add_argument('--supported-abis', nargs='+', choices=['armeabi-v7a', 'x86'])
+    parser.add_argument('--host-mode', choices=['source', 'prebuilt'])
     parser.add_argument('--base-manifest', type=Path)
     parser.add_argument('--main-only', action='store_true')
     parser.add_argument('--base-only', action='store_true')
@@ -279,6 +308,7 @@ def main():
             fmt=args.format,
             project=args.project,
             display_name=args.display_name, supported_abis=args.supported_abis,
+            host_mode=args.host_mode,
         )
     print(json.dumps(result, ensure_ascii=False))
 

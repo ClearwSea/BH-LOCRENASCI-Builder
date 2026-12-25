@@ -76,13 +76,16 @@ def validate_toolchain(manifest, base):
                 or len(set(values)) != len(values)):
             raise ValueError('架构清单无效')
     # Only the pinned 1.0.0 ARM contract can cross the toolchain boundary.
-    legacy = (installed.get('base_version') in ('1.1.0', '1.1.1') and required == LEGACY_TOOLCHAIN
+    host_mode = manifest.get('host_mode', 'source')
+    if host_mode not in ('source', 'prebuilt'):
+        raise ValueError('未知宿主模式：' + str(host_mode))
+    legacy = (installed.get('base_version') in ('1.1.0', '1.1.1', '1.1.2') and required == LEGACY_TOOLCHAIN
               and targets == [ARM32] and installed.get('compatible_toolchain_ids') == [LEGACY_TOOLCHAIN])
     if not isinstance(required, str) or not required or (required != installed['toolchain_id'] and not legacy):
         raise ValueError('工具链版本不匹配，请使用该主包要求的基础包：' + str(required))
     if not set(targets) <= set(available) or ('x86' in targets and required == LEGACY_TOOLCHAIN):
         raise ValueError('此主包需要支持 x86 的新版基础包')
-    if 'x86' in targets:
+    if 'x86' in targets and host_mode != 'prebuilt':
         files = installed.get('x86_files')
         if not isinstance(files, dict) or not files:
             raise ValueError('基础包缺少 x86 依赖清单')
@@ -90,7 +93,10 @@ def validate_toolchain(manifest, base):
             path = base / 'tools' / name
             if (not path.resolve().is_relative_to((base / 'tools').resolve()) or not path.is_file()
                     or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
-                raise ValueError('x86 依赖缺失或校验失败：' + name)
+                raise ValueError(
+                    'x86 依赖缺失或校验失败：' + name
+                    + '\n请先保留 user-data 与签名密钥，再将原底座 ZIP 重新解压到短路径（例如 C:\\B\\构建器.exe）。'
+                )
 
 
 def validate_manifest(manifest, base):
@@ -336,8 +342,9 @@ def main():
         current = state.get('current')
         if current:
             _, manifest = verify_installed(base, current)
+            mode_tag = ' · 预编译宿主' if manifest.get('host_mode') == 'prebuilt' else ''
             desc = describe_manifest(manifest) + ' · ' + ' / '.join(
-                'A32' if abi == ARM32 else 'X86' for abi in manifest.get('supported_abis', [ARM32]))
+                'A32' if abi == ARM32 else 'X86' for abi in manifest.get('supported_abis', [ARM32])) + mode_tag
             for lbl, ident in installed_map.items():
                 if ident == current:
                     selected_var.set(lbl)
