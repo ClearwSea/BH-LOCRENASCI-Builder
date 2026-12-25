@@ -48,6 +48,36 @@ The project distributes adaptation tools. Original game assets belong to their r
 | B24 | SEA 2.4 XAPK including expansion data, CN trial 2.4 reference APK, 7.x PC `StreamingAssets` containing `Video/` | `client-videos-24.zip` |
 | B29 | JP 2.9 APK, intact `main.190.com.miHoYo.bh3rdJP.obb` for game data, CN 2.9 external `files` directory | `client-resources.zip` |
 
+### Give the user a source for each missing input
+
+**Check local files first. For each gap give a clickable page, what to select and the next step.** An extension alone leaves the user guessing. If a page is inaccessible, still provide its reference link, explain what remains unverified and ask for a redacted screenshot if needed. Third-party listings change. Check versions and skip ads and download assistants. Use video descriptions only.
+
+- **B24 input 1 · SEA24** → [Uptodown historical build](https://honkai-impact-3.en.uptodown.com/android/download/91139047). Select Honkai Impact 3 (SEA) **2.4.0**, **1.38 GB**, package `com.miHoYo.bh3oversea`. Avoid the latest version. The page says APK and the filename may end in `.apk`. XAPK describes the internal structure. Inspect the ZIP directory read-only for both entries below. Select the entire outer file in the first field without renaming, extracting or taking just the inner APK.
+- **B19 and B24 input 2 · DEMO24** → [CN 2.4 demo description](https://www.bilibili.com/video/BV1zJ411N7Qz/). Follow the Baidu share in the description and select the standalone trial APK directly. Example name `bh3-2.4.0-reference.apk`. It cannot replace SEA24.
+- **B19 input 1 · CN19** → [CN 1.9 description](https://www.bilibili.com/video/BV1UU4u6yE8R/). Select the original APK from the Quark share directly. Example name `android_versions_v1_9.apk`. Local examples may differ from share names.
+- **B19 and B24 input 3** → [7.0 PC description](https://www.bilibili.com/video/BV1xCpPezEeM/) for Tianyi or Xunlei links and access codes. The Tianyi sample is 37,956,872,714 bytes. Locate `BH3_Data/StreamingAssets`. Keep `Video/*.usm` and, for B19 only, `Audio/GeneratedSoundBanks/Windows/*.pck`. Select the parent `StreamingAssets`. Full local samples used about 6.24 GiB for B24 or 17.44 GiB for B19, plus build space.
+- **B29 all three inputs** → [Google Drive reference folder](https://drive.google.com/drive/folders/1U5uptCrXs0wvHlpjF-bbF88SvTM2kHvV?usp=sharing). JP29, OBB190 and CN29 correspond to the APK, OBB and CN ZIP below. The OBB name can differ but its entire contents must match. Extract the CN ZIP and select `files` containing `Data/data`, `Resources`, `StreamingAsb` and `assets`. Skip the sibling `cache`.
+
+**Expected entries inside SEA24**
+
+```text
+com.miHoYo.bh3oversea.apk
+Android/obb/com.miHoYo.bh3oversea/main.141.com.miHoYo.bh3oversea.obb
+```
+
+**Example for a beginner** “Open the [2.4.0 download page](https://honkai-impact-3.en.uptodown.com/android/download/91139047) and choose the 1.38 GB APK for the first field. Leave it intact so I can check it. The other two inputs are the [demo APK](https://www.bilibili.com/video/BV1zJ411N7Qz/) and [7.0 video assets](https://www.bilibili.com/video/BV1xCpPezEeM/). You can skip running 7.0.”
+
+**For agent verification**. These are builder references or local sample hashes. Spare beginners the full list. Verify loose 7.x assets by layout and contents. No verified hash is available for the complete 7.x download. For optional hash mismatches check the contents and builder results before judging by name.
+
+| ID | Bytes | SHA-256 |
+|---|---:|---|
+| CN19 | 1155479822 | `672c3eadd1300accb265f09dfce52f05965b15e4b1a8d54114913f3f4f87d5be` |
+| DEMO24 | 494904416 | `41b0dfa3ed7ffb07cee808acab3691c7ada5f28361023b0c88f3b2aa2a2af042` |
+| SEA24 | 1479056975 | `1eb91352b4410aef96727b6b085f69d46f6a55de5d0e52cf15e0b1a4487f9ef8` |
+| JP29 | 96004862 | `bcaa55f3b148cc307f24ad7b2139b5babeeaeb32fd0fa950d74b007c8a0e26f4` |
+| OBB190 | 1917308294 | `9b5650ce9129d089f6ee0241363ce9a5fb368a068238bc77d14364f5e8626a56` |
+| CN29 | 4167784763 | `a7ba9355c408c5814f758df98f9b96f735c06abae94ba05388d56a228ac1902a` |
+
 ### Which files should I download?
 
 Use the selected game's input table and **current share listing**. Check local copies first. Tell the user which names and sizes to look for, what to skip, what to extract and which path to select. Inspect the listing when possible. If inaccessible, ask for a screenshot with account details hidden or a list of names and sizes before suggesting a large download.

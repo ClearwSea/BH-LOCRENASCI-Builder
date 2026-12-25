@@ -48,6 +48,36 @@
 | B24 | 含扩展数据的东南亚服 2.4 XAPK、国服体验版 2.4 参考 APK、含 `Video/` 的 7.x PC `StreamingAssets` | `client-videos-24.zip` |
 | B29 | 日服 2.9 APK、提供扩展数据的完整原件 `main.190.com.miHoYo.bh3rdJP.obb`、国服 2.9 外置资源 `files` 目录 | `client-resources.zip` |
 
+### 缺文件时，直接给用户对应的来源
+
+**先查本地。缺哪份就给哪份的可点击页面、选择依据和下一步。** 不要只报扩展名或让用户继续找。页面打不开时仍给出下面的参考链接，说明哪一步没能验证，必要时请对方发遮住账号的截图。第三方页面会变化，核对版本并避开广告和下载助手。视频只用于查简介。
+
+- **B24 第一项 SEA24** → [Uptodown 指定历史版本](https://honkai-impact-3.en.uptodown.com/android/download/91139047)。认准 Honkai Impact 3 (SEA) **2.4.0**、**1.38 GB**、包名 `com.miHoYo.bh3oversea`。不要选站点最新版。页面写 APK，文件也可能以 `.apk` 结尾。构建器所说的 XAPK 指内部结构。只读查看 ZIP 目录应同时有下列两个成员。完整外层文件直接选入第一栏，不改名、不解压、不单取内层 APK。
+- **B19 和 B24 第二项 DEMO24** → [国服 2.4 演示版视频简介](https://www.bilibili.com/video/BV1zJ411N7Qz/)，按简介进入百度网盘，取单独的体验版 APK，直接选择。示例名 `bh3-2.4.0-reference.apk`。不能替代 SEA24。
+- **B19 第一项 CN19** → [国服 1.9 视频简介](https://www.bilibili.com/video/BV1UU4u6yE8R/)，从夸克分享取原版 APK，直接选择。示例名 `android_versions_v1_9.apk`。示例名来自本地，网盘可能不同。
+- **B19 和 B24 第三项** → [7.0 PC 视频简介](https://www.bilibili.com/video/BV1xCpPezEeM/)，按简介取天翼或迅雷分享及访问码。天翼样本 37,956,872,714 字节。找 `BH3_Data/StreamingAssets`，保留 `Video/*.usm`，仅 B19 还需 `Audio/GeneratedSoundBanks/Windows/*.pck`。选择它们的共同根目录 `StreamingAssets`。本地完整目录样本约为 B24 6.24 GiB、B19 17.44 GiB，另留构建空间。
+- **B29 三项** → [Google Drive 参考目录](https://drive.google.com/drive/folders/1U5uptCrXs0wvHlpjF-bbF88SvTM2kHvV?usp=sharing)。JP29、OBB190、CN29 依次对应下节的 APK、OBB、国服 ZIP。OBB 文件名可能不同，必须整文件匹配。国服 ZIP 解压后选含 `Data/data`、`Resources`、`StreamingAsb` 和 `assets` 的 `files`，跳过同级 `cache`。
+
+**SEA24 外层文件内应有**
+
+```text
+com.miHoYo.bh3oversea.apk
+Android/obb/com.miHoYo.bh3oversea/main.141.com.miHoYo.bh3oversea.obb
+```
+
+**给新手的示例**：“先打开 [2.4.0 下载页](https://honkai-impact-3.en.uptodown.com/android/download/91139047)，选 1.38 GB 的 APK，这就是第一栏需要的完整包。下载后保持原样，我来核对。另两份是[演示版 APK](https://www.bilibili.com/video/BV1zJ411N7Qz/)和[7.0 的视频资源](https://www.bilibili.com/video/BV1xCpPezEeM/)，无需运行 7.0。”
+
+**供 Agent 核对**。下表为构建配置或本地样本的参考值。不要把全部哈希发给新手。散装 7.x 资源按目录和内容检查，网盘整包没有已核实的哈希。除强制项外，如有差异先检查内部文件和构建器结果，不能仅凭名称判断。
+
+| ID | Bytes | SHA-256 |
+|---|---:|---|
+| CN19 | 1155479822 | `672c3eadd1300accb265f09dfce52f05965b15e4b1a8d54114913f3f4f87d5be` |
+| DEMO24 | 494904416 | `41b0dfa3ed7ffb07cee808acab3691c7ada5f28361023b0c88f3b2aa2a2af042` |
+| SEA24 | 1479056975 | `1eb91352b4410aef96727b6b085f69d46f6a55de5d0e52cf15e0b1a4487f9ef8` |
+| JP29 | 96004862 | `bcaa55f3b148cc307f24ad7b2139b5babeeaeb32fd0fa950d74b007c8a0e26f4` |
+| OBB190 | 1917308294 | `9b5650ce9129d089f6ee0241363ce9a5fb368a068238bc77d14364f5e8626a56` |
+| CN29 | 4167784763 | `a7ba9355c408c5814f758df98f9b96f735c06abae94ba05388d56a228ac1902a` |
+
 ### 网盘里这么多文件，我应该下载哪些？
 
 先看所选子仓 README 的材料表，按**当前分享目录**给用户列出文件名、大小、下载或跳过、是否解压、最终选择路径。先查已有文件。能访问目录就主动查看，无法查看时请用户发文件列表截图或复制名称和大小，遮住账号信息。不要让用户猜，也不要让用户先把整个网盘下载一遍。
