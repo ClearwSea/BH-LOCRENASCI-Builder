@@ -48,6 +48,15 @@ The project distributes adaptation tools. Original game assets belong to their r
 | B24 | SEA 2.4 XAPK including expansion data, CN trial 2.4 reference APK, 7.x PC `StreamingAssets` containing `Video/` | `client-videos-24.zip` |
 | B29 | JP 2.9 APK, intact `main.190.com.miHoYo.bh3rdJP.obb` for game data, CN 2.9 external `files` directory | `client-resources.zip` |
 
+### Which files should I download?
+
+Use the selected game's input table and **current share listing**. Check local copies first. Tell the user which names and sizes to look for, what to skip, what to extract and which path to select. Inspect the listing when possible. If inaccessible, ask for a screenshot with account details hidden or a list of names and sizes before suggesting a large download.
+
+- **B19 / B24** link to a full offline 7.0 setup. On the referenced Tianyi share, get only `bh3_7.0.zip` (about 35.35 GiB). Skip the Word tutorial. Check Xunlei and other listings separately. No need to run 7.0, install bundled tools or configure a server.
+- **B29** uses `V2.9日服.apk`, `V2.9日服.obb` and `V2.9国服Resources.zip` from the reference share. Extract only the last one and select `files`. Skip 7.x.
+- **Loose folders** can be downloaded selectively using the table above. Keep the hierarchy. **Single archive** with no online selection available? Download that archive and extract only the needed folders locally. **Split archives** such as `.7z.001` and `.002` require every volume of the same set together. Extract from the first volume. Do not mix sources.
+- Budget space per drive for downloads, extracted files and build workspace. If already downloaded, locate and check the inputs without deleting originals. Distinguish duplicate folders using their contents and builder checks.
+
 ## 07 · Verify the downloads
 
 Skip GitHub source archives for play. Get Builder Main and Supplements from the same game release even if versions differ. Verify published assets against their own `SHA256SUMS.txt` with `Get-FileHash -Algorithm SHA256`. Reuse identical supplements. Respect required checks versus reference hashes. B29's APK may trigger a reference warning, but the OBB must match exactly. Keep the original APK as build input.
